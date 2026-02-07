@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>JanAushadhi vs USA — 200+ Medicine Price Comparison</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --cream: #F5F4EB;
+  --card-bg: #ECEADD;
+  --card-hover: #E3DFD3;
+  --text-dark: #1C1917;
+  --text-muted: #78716C;
+  --green-price: #2D6A4F;
+  --saffron: #FF9933;
+  --india-green: #138808;
+  --maroon: #5C1A1A;
+  --navy: #000080;
+  --border: #D6D3C4;
+  --white: #FFFFFF;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body {
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:var(--cream);
+  color:var(--text-dark);
+  -webkit-font-smoothing:antialiased;
+}
+button, a { touch-action:manipulation; -webkit-tap-highlight-color:rgba(0,0,0,0.1); }
+select {
+  font-size:16px !important;
+  min-height:44px;
+  -webkit-appearance:menulist !important;
+  appearance:menulist !important;
+  pointer-events:auto !important;
+  cursor:pointer;
+}
+
+/* Ribbon + Header */
+.top-ribbon { height:4px; background:linear-gradient(90deg,var(--saffron) 33%,var(--white) 33%,var(--white) 66%,var(--india-green) 66%); }
+header {
+  padding:20px 48px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+}
+.logo { display:flex; align-items:baseline; gap:2px; text-decoration:none; color:var(--text-dark); cursor:pointer; background:none; border:none; padding:0; font:inherit; }
+.logo-jan { font-family:'Inter',sans-serif; font-size:1.1rem; font-weight:600; letter-spacing:-0.3px; }
+.logo-rx { font-family:'Instrument Serif',serif; font-style:italic; font-size:1.5rem; color:var(--green-price); margin-left:1px; }
+.nav-btn { font-family:'Inter',sans-serif; font-size:0.85rem; font-weight:500; padding:8px 20px; border:1px solid var(--text-dark); background:transparent; cursor:pointer; color:var(--text-dark); transition:all 0.2s; text-decoration:none; }
+.nav-btn:hover { background:var(--text-dark); color:var(--cream); }
+
+/* Hero */
+.hero { padding:60px 48px 40px; max-width:900px; margin:0 auto; text-align:center; }
+.hero h1 { font-family:'Instrument Serif',serif; font-size:2.4rem; line-height:1.25; margin-bottom:16px; }
+.hero p { color:var(--text-muted); font-size:1rem; max-width:700px; margin:0 auto 20px; }
+
+/* Stats */
+.stats-row { display:flex; justify-content:center; gap:32px; flex-wrap:wrap; margin:30px auto 0; }
+.stat-box { text-align:center; }
+.stat-num { font-family:'Instrument Serif',serif; font-size:2.2rem; color:var(--green-price); }
+.stat-label { font-size:0.78rem; color:var(--text-muted); margin-top:2px; }
+
+/* Controls */
+.controls { padding:20px 48px; max-width:1200px; margin:0 auto; display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+.search-box { flex:1; min-width:200px; padding:12px 16px; font-size:0.95rem; border:1.5px solid var(--border); background:var(--white); font-family:'Inter',sans-serif; outline:none; min-height:44px; }
+.search-box:focus { border-color:var(--green-price); }
+.filter-select { padding:12px 16px; border:1.5px solid var(--border); background:var(--white); font-family:'Inter',sans-serif; min-height:44px; }
+.sort-select { padding:12px 16px; border:1.5px solid var(--border); background:var(--white); font-family:'Inter',sans-serif; min-height:44px; }
+
+/* Table */
+.table-wrap { padding:0 48px 60px; max-width:1200px; margin:0 auto; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+table { width:100%; border-collapse:collapse; margin-top:20px; }
+thead th {
+  font-family:'Inter',sans-serif; font-size:0.72rem; font-weight:600; text-transform:uppercase;
+  letter-spacing:0.5px; padding:14px 12px; text-align:left; border-bottom:2px solid var(--text-dark);
+  position:sticky; top:0; background:var(--cream); z-index:2; cursor:pointer; white-space:nowrap;
+}
+thead th:hover { color:var(--green-price); }
+thead th .sort-arrow { font-size:0.65rem; margin-left:4px; opacity:0.4; }
+thead th.active .sort-arrow { opacity:1; color:var(--green-price); }
+tbody tr { border-bottom:1px solid var(--border); transition:background 0.15s; }
+tbody tr:hover { background:var(--card-bg); }
+tbody td { padding:12px; font-size:0.88rem; vertical-align:middle; }
+.drug-name { font-weight:600; }
+.generic-name { color:var(--text-muted); font-size:0.8rem; }
+.price-india { color:var(--green-price); font-weight:600; }
+.price-us { color:var(--maroon); font-weight:600; }
+.savings-cell { font-weight:700; }
+.savings-high { color:var(--green-price); }
+.savings-med { color:#b45309; }
+.cat-badge {
+  display:inline-block; font-size:0.68rem; font-weight:500; padding:3px 8px;
+  border-radius:3px; background:#f3f4f6; color:#4b5563; text-transform:capitalize; white-space:nowrap;
+}
+.source-badge { display:inline-block; font-size:0.65rem; padding:2px 6px; border-radius:3px; white-space:nowrap; }
+.source-badge.janaushadhi { background:#d1fae5; color:#065f46; }
+.source-badge.tata1mg { background:#dbeafe; color:#1e40af; }
+.source-badge.indian-generic { background:#fef3c7; color:#92400e; }
+
+/* Savings bar */
+.savings-bar-wrap { width:100px; height:8px; background:#e5e7eb; border-radius:4px; overflow:hidden; display:inline-block; vertical-align:middle; margin-left:6px; }
+.savings-bar-fill { height:100%; border-radius:4px; transition:width 0.4s ease; }
+
+/* Footer */
+.footer { padding:40px 48px; border-top:1px solid var(--border); text-align:center; max-width:1200px; margin:0 auto; }
+.footer p { font-size:0.78rem; color:var(--text-muted); margin-bottom:8px; }
+.footer a { color:var(--green-price); }
+
+/* Pagination */
+.pagination { display:flex; justify-content:center; align-items:center; gap:8px; padding:20px 0; flex-wrap:wrap; }
+.page-btn {
+  font-family:'Inter',sans-serif; font-size:0.85rem; padding:8px 14px;
+  border:1px solid var(--border); background:var(--white); cursor:pointer;
+  transition:all 0.2s; min-height:44px; color:var(--text-dark);
+}
+.page-btn:hover { background:var(--text-dark); color:var(--cream); }
+.page-btn.active { background:var(--text-dark); color:var(--cream); }
+.page-info { font-size:0.82rem; color:var(--text-muted); }
+
+/* Back link */
+.back-link { display:inline-block; margin-top:10px; font-size:0.85rem; color:var(--green-price); text-decoration:none; }
+.back-link:hover { text-decoration:underline; }
+
+/* Mobile */
+@media(max-width:900px) {
+  header { padding:14px 20px; }
+  .hero { padding:40px 20px 24px; }
+  .hero h1 { font-size:1.6rem; }
+  .controls { padding:16px 20px; }
+  .table-wrap { padding:0 12px 40px; }
+  thead th { font-size:0.65rem; padding:10px 8px; }
+  tbody td { padding:10px 8px; font-size:0.82rem; }
+  .footer { padding:30px 20px; }
+}
+@media(max-width:600px) {
+  header { padding:12px 16px; }
+  .logo-jan { font-size:0.95rem; }
+  .logo-rx { font-size:1.2rem; }
+  .nav-btn { font-size:0.75rem; padding:6px 12px; }
+  .hero { padding:30px 16px 20px; }
+  .hero h1 { font-size:1.3rem; }
+  .hero p { font-size:0.85rem; }
+  .stats-row { gap:16px; }
+  .stat-num { font-size:1.6rem; }
+  .controls { padding:12px 16px; flex-direction:column; }
+  .search-box { width:100%; }
+  .table-wrap { padding:0 8px 30px; }
+  table { font-size:0.78rem; }
+  thead th { font-size:0.6rem; padding:8px 6px; }
+  tbody td { padding:8px 6px; font-size:0.78rem; }
+  .savings-bar-wrap { width:60px; }
+  .cat-badge { font-size:0.6rem; padding:2px 5px; }
+  .pagination { gap:4px; }
+  .page-btn { padding:6px 10px; font-size:0.78rem; }
+}
+</style>
+</head>
+<body>
+<div class="top-ribbon"></div>
+<header>
+  <button type="button" class="logo" onclick="window.location.href='janaushadhi.html'">
+    <span class="logo-jan">Jan Aushadhi</span>
+    <span class="logo-rx">Rx</span>
+  </button>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <a href="janaushadhi.html" class="nav-btn">Main Site</a>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>200+ Medicines: <em style="font-family:'Instrument Serif',serif;color:var(--green-price);">India vs USA</em> Price Comparison</h1>
+  <p>A comprehensive comparison of medicine prices available through India's Jan Aushadhi scheme, Tata 1mg, and Indian generic pharmacies versus US retail prices.</p>
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-num" id="statCount">0</div><div class="stat-label">Medicines Compared</div></div>
+    <div class="stat-box"><div class="stat-num" id="statAvgSavings">0%</div><div class="stat-label">Avg. Savings vs USA</div></div>
+    <div class="stat-box"><div class="stat-num" id="statMaxSavings">0%</div><div class="stat-label">Max Savings</div></div>
+    <div class="stat-box"><div class="stat-num" id="statCategories">0</div><div class="stat-label">Categories</div></div>
+  </div>
+</div>
+
+<div class="controls">
+  <input type="text" class="search-box" id="searchBox" placeholder="Search medicine name, generic, or category..." oninput="applyFilters()"/>
+  <select class="filter-select" id="catFilter"><option value="">All Categories</option></select>
+  <select class="filter-select" id="sourceFilter"><option value="">All Sources</option></select>
+  <select class="sort-select" id="sortSelect">
+    <option value="savings-desc">Highest Savings First</option>
+    <option value="savings-asc">Lowest Savings First</option>
+    <option value="name-asc">Name A→Z</option>
+    <option value="name-desc">Name Z→A</option>
+    <option value="us-desc">US Price High→Low</option>
+    <option value="india-asc">India Price Low→High</option>
+  </select>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th onclick="sortBy('index')"># <span class="sort-arrow">▼</span></th>
+        <th onclick="sortBy('name')">Medicine <span class="sort-arrow">▼</span></th>
+        <th onclick="sortBy('cat')">Category <span class="sort-arrow">▼</span></th>
+        <th onclick="sortBy('india')">India Price <span class="sort-arrow">▼</span></th>
+        <th onclick="sortBy('us')">US Retail <span class="sort-arrow">▼</span></th>
+        <th onclick="sortBy('savings')">Savings <span class="sort-arrow">▼</span></th>
+        <th>Source</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+  <div class="pagination" id="pagination"></div>
+</div>
+
+<div class="footer">
+  <p>Data compiled from <a href="https://janaushadhi.gov.in" target="_blank">janaushadhi.gov.in</a>, <a href="https://www.1mg.com" target="_blank">Tata 1mg</a>, <a href="https://www.goodrx.com" target="_blank">GoodRx</a>, and government health databases.</p>
+  <p>US prices are average retail (cash) prices without insurance. Indian prices from Jan Aushadhi / Tata 1mg / generic pharmacies as of 2025.</p>
+  <p style="margin-top:12px;"><a href="janaushadhi.html" class="back-link">← Back to main comparison site</a></p>
+</div>
+
+<script>
+var drugs = [
+  // ══════ DIABETES ══════
+  {name:"Metformin 500mg",generic:"Metformin HCl",cat:"Diabetes",pack:"10 tablets",indiaINR:3.50,indiaUSD:0.04,usRetail:12.00,source:"janaushadhi",usBrand:"Glucophage"},
+  {name:"Metformin 1000mg",generic:"Metformin HCl",cat:"Diabetes",pack:"10 tablets",indiaINR:7.00,indiaUSD:0.08,usRetail:18.00,source:"janaushadhi",usBrand:"Glucophage"},
+  {name:"Glimepiride 1mg",generic:"Glimepiride",cat:"Diabetes",pack:"10 tablets",indiaINR:5.85,indiaUSD:0.07,usRetail:15.00,source:"janaushadhi",usBrand:"Amaryl"},
+  {name:"Glimepiride 2mg",generic:"Glimepiride",cat:"Diabetes",pack:"10 tablets",indiaINR:10.50,indiaUSD:0.13,usRetail:22.00,source:"janaushadhi",usBrand:"Amaryl"},
+  {name:"Glipizide 5mg",generic:"Glipizide",cat:"Diabetes",pack:"10 tablets",indiaINR:4.20,indiaUSD:0.05,usRetail:9.00,source:"janaushadhi",usBrand:"Glucotrol"},
+  {name:"Pioglitazone 15mg",generic:"Pioglitazone",cat:"Diabetes",pack:"10 tablets",indiaINR:18.00,indiaUSD:0.22,usRetail:23.00,source:"janaushadhi",usBrand:"Actos"},
+  {name:"Sitagliptin 100mg",generic:"Sitagliptin",cat:"Diabetes",pack:"10 tablets",indiaINR:135.00,indiaUSD:1.62,usRetail:520.00,source:"tata1mg",usBrand:"Januvia"},
+  {name:"Vildagliptin 50mg",generic:"Vildagliptin",cat:"Diabetes",pack:"10 tablets",indiaINR:85.00,indiaUSD:1.02,usRetail:380.00,source:"tata1mg",usBrand:"Galvus"},
+  {name:"Gliclazide 80mg",generic:"Gliclazide",cat:"Diabetes",pack:"10 tablets",indiaINR:12.00,indiaUSD:0.14,usRetail:35.00,source:"janaushadhi",usBrand:"Diamicron"},
+  {name:"Acarbose 50mg",generic:"Acarbose",cat:"Diabetes",pack:"10 tablets",indiaINR:30.00,indiaUSD:0.36,usRetail:58.00,source:"janaushadhi",usBrand:"Precose"},
+  {name:"Repaglinide 1mg",generic:"Repaglinide",cat:"Diabetes",pack:"10 tablets",indiaINR:22.00,indiaUSD:0.26,usRetail:85.00,source:"tata1mg",usBrand:"Prandin"},
+  {name:"Teneligliptin 20mg",generic:"Teneligliptin",cat:"Diabetes",pack:"10 tablets",indiaINR:55.00,indiaUSD:0.66,usRetail:290.00,source:"tata1mg",usBrand:"Tenelia"},
+  {name:"Dapagliflozin 10mg",generic:"Dapagliflozin",cat:"Diabetes",pack:"14 tablets",indiaINR:389.00,indiaUSD:4.67,usRetail:580.00,source:"tata1mg",usBrand:"Farxiga"},
+  {name:"Empagliflozin 25mg",generic:"Empagliflozin",cat:"Diabetes",pack:"10 tablets",indiaINR:450.00,indiaUSD:5.40,usRetail:590.00,source:"tata1mg",usBrand:"Jardiance"},
+  {name:"Insulin Glargine 100IU",generic:"Insulin Glargine",cat:"Diabetes",pack:"3ml cartridge",indiaINR:200.00,indiaUSD:2.40,usRetail:320.00,source:"janaushadhi",usBrand:"Lantus"},
+  {name:"Insulin Lispro 100IU",generic:"Insulin Lispro",cat:"Diabetes",pack:"3ml cartridge",indiaINR:819.00,indiaUSD:9.83,usRetail:350.00,source:"tata1mg",usBrand:"Humalog"},
+  {name:"Metformin + Glimepiride",generic:"Metformin+Glimepiride",cat:"Diabetes",pack:"10 tablets",indiaINR:15.00,indiaUSD:0.18,usRetail:45.00,source:"janaushadhi",usBrand:"Combination"},
+
+  // ══════ CARDIOVASCULAR ══════
+  {name:"Atorvastatin 10mg",generic:"Atorvastatin",cat:"Cardiovascular",pack:"10 tablets",indiaINR:4.76,indiaUSD:0.06,usRetail:70.00,source:"janaushadhi",usBrand:"Lipitor"},
+  {name:"Atorvastatin 20mg",generic:"Atorvastatin",cat:"Cardiovascular",pack:"10 tablets",indiaINR:8.50,indiaUSD:0.10,usRetail:78.00,source:"janaushadhi",usBrand:"Lipitor"},
+  {name:"Atorvastatin 40mg",generic:"Atorvastatin",cat:"Cardiovascular",pack:"10 tablets",indiaINR:30.00,indiaUSD:0.36,usRetail:63.62,source:"janaushadhi",usBrand:"Lipitor"},
+  {name:"Rosuvastatin 10mg",generic:"Rosuvastatin",cat:"Cardiovascular",pack:"10 tablets",indiaINR:27.34,indiaUSD:0.33,usRetail:82.00,source:"janaushadhi",usBrand:"Crestor"},
+  {name:"Rosuvastatin 20mg",generic:"Rosuvastatin",cat:"Cardiovascular",pack:"10 tablets",indiaINR:45.00,indiaUSD:0.54,usRetail:95.00,source:"janaushadhi",usBrand:"Crestor"},
+  {name:"Amlodipine 5mg",generic:"Amlodipine",cat:"Cardiovascular",pack:"10 tablets",indiaINR:2.40,indiaUSD:0.03,usRetail:22.66,source:"janaushadhi",usBrand:"Norvasc"},
+  {name:"Amlodipine 10mg",generic:"Amlodipine",cat:"Cardiovascular",pack:"10 tablets",indiaINR:4.50,indiaUSD:0.05,usRetail:30.00,source:"janaushadhi",usBrand:"Norvasc"},
+  {name:"Losartan 50mg",generic:"Losartan",cat:"Cardiovascular",pack:"10 tablets",indiaINR:12.00,indiaUSD:0.14,usRetail:38.00,source:"janaushadhi",usBrand:"Cozaar"},
+  {name:"Telmisartan 40mg",generic:"Telmisartan",cat:"Cardiovascular",pack:"10 tablets",indiaINR:15.00,indiaUSD:0.18,usRetail:42.00,source:"janaushadhi",usBrand:"Micardis"},
+  {name:"Telmisartan 80mg",generic:"Telmisartan",cat:"Cardiovascular",pack:"10 tablets",indiaINR:22.00,indiaUSD:0.26,usRetail:55.00,source:"janaushadhi",usBrand:"Micardis"},
+  {name:"Enalapril 5mg",generic:"Enalapril",cat:"Cardiovascular",pack:"10 tablets",indiaINR:6.00,indiaUSD:0.07,usRetail:28.00,source:"janaushadhi",usBrand:"Vasotec"},
+  {name:"Ramipril 5mg",generic:"Ramipril",cat:"Cardiovascular",pack:"10 tablets",indiaINR:18.00,indiaUSD:0.22,usRetail:42.00,source:"janaushadhi",usBrand:"Altace"},
+  {name:"Ramipril 10mg",generic:"Ramipril",cat:"Cardiovascular",pack:"10 tablets",indiaINR:25.00,indiaUSD:0.30,usRetail:88.00,source:"tata1mg",usBrand:"Altace"},
+  {name:"Lisinopril 10mg",generic:"Lisinopril",cat:"Cardiovascular",pack:"10 tablets",indiaINR:8.00,indiaUSD:0.10,usRetail:25.00,source:"janaushadhi",usBrand:"Zestril"},
+  {name:"Metoprolol 50mg",generic:"Metoprolol",cat:"Cardiovascular",pack:"10 tablets",indiaINR:7.50,indiaUSD:0.09,usRetail:20.00,source:"janaushadhi",usBrand:"Lopressor"},
+  {name:"Atenolol 50mg",generic:"Atenolol",cat:"Cardiovascular",pack:"14 tablets",indiaINR:5.60,indiaUSD:0.07,usRetail:15.00,source:"janaushadhi",usBrand:"Tenormin"},
+  {name:"Clopidogrel 75mg",generic:"Clopidogrel",cat:"Cardiovascular",pack:"10 tablets",indiaINR:12.00,indiaUSD:0.14,usRetail:35.00,source:"janaushadhi",usBrand:"Plavix"},
+  {name:"Aspirin 75mg (EC)",generic:"Aspirin",cat:"Cardiovascular",pack:"14 tablets",indiaINR:6.93,indiaUSD:0.08,usRetail:12.00,source:"janaushadhi",usBrand:"Ecotrin"},
+  {name:"Aspirin 325mg",generic:"Aspirin",cat:"Cardiovascular",pack:"14 tablets",indiaINR:5.11,indiaUSD:0.06,usRetail:10.00,source:"janaushadhi",usBrand:"Bayer"},
+  {name:"Warfarin 5mg",generic:"Warfarin",cat:"Cardiovascular",pack:"10 tablets",indiaINR:8.00,indiaUSD:0.10,usRetail:22.00,source:"janaushadhi",usBrand:"Coumadin"},
+  {name:"Diltiazem 30mg",generic:"Diltiazem",cat:"Cardiovascular",pack:"10 tablets",indiaINR:10.00,indiaUSD:0.12,usRetail:35.00,source:"janaushadhi",usBrand:"Cardizem"},
+  {name:"Nitroglycerin 2.6mg",generic:"Nitroglycerin SR",cat:"Cardiovascular",pack:"10 tablets",indiaINR:8.00,indiaUSD:0.10,usRetail:45.00,source:"janaushadhi",usBrand:"Nitrostat"},
+  {name:"Hydrochlorothiazide 25mg",generic:"Hydrochlorothiazide",cat:"Cardiovascular",pack:"10 tablets",indiaINR:3.50,indiaUSD:0.04,usRetail:14.00,source:"janaushadhi",usBrand:"Microzide"},
+  {name:"Furosemide 40mg",generic:"Furosemide",cat:"Cardiovascular",pack:"10 tablets",indiaINR:4.00,indiaUSD:0.05,usRetail:12.00,source:"janaushadhi",usBrand:"Lasix"},
+  {name:"Spironolactone 25mg",generic:"Spironolactone",cat:"Cardiovascular",pack:"10 tablets",indiaINR:12.00,indiaUSD:0.14,usRetail:28.00,source:"janaushadhi",usBrand:"Aldactone"},
+  {name:"Prazosin 2.5mg",generic:"Prazosin",cat:"Cardiovascular",pack:"10 tablets",indiaINR:9.00,indiaUSD:0.11,usRetail:32.00,source:"janaushadhi",usBrand:"Minipress"},
+  {name:"Aspirin + Clopidogrel",generic:"Aspirin+Clopidogrel",cat:"Cardiovascular",pack:"10 tablets",indiaINR:19.16,indiaUSD:0.23,usRetail:48.00,source:"janaushadhi",usBrand:"Combination"},
+  {name:"Fenofibrate 160mg",generic:"Fenofibrate",cat:"Cardiovascular",pack:"10 tablets",indiaINR:35.00,indiaUSD:0.42,usRetail:65.00,source:"janaushadhi",usBrand:"Tricor"},
+  {name:"Gemfibrozil 300mg",generic:"Gemfibrozil",cat:"Cardiovascular",pack:"10 capsules",indiaINR:265.00,indiaUSD:3.18,usRetail:72.00,source:"tata1mg",usBrand:"Lopid"},
+
+  // ══════ ANTIBIOTICS ══════
+  {name:"Amoxicillin 500mg",generic:"Amoxicillin",cat:"Antibiotics",pack:"10 capsules",indiaINR:20.00,indiaUSD:0.24,usRetail:15.00,source:"janaushadhi",usBrand:"Amoxil"},
+  {name:"Amoxicillin + Clavulanate 625mg",generic:"Amoxicillin+Clavulanic Acid",cat:"Antibiotics",pack:"10 tablets",indiaINR:72.00,indiaUSD:0.86,usRetail:52.00,source:"janaushadhi",usBrand:"Augmentin"},
+  {name:"Azithromycin 500mg",generic:"Azithromycin",cat:"Antibiotics",pack:"3 tablets",indiaINR:52.00,indiaUSD:0.62,usRetail:38.00,source:"janaushadhi",usBrand:"Zithromax"},
+  {name:"Azithromycin 500mg (10s)",generic:"Azithromycin",cat:"Antibiotics",pack:"10 tablets",indiaINR:86.60,indiaUSD:1.04,usRetail:65.00,source:"janaushadhi",usBrand:"Zithromax"},
+  {name:"Ciprofloxacin 250mg",generic:"Ciprofloxacin",cat:"Antibiotics",pack:"10 tablets",indiaINR:12.89,indiaUSD:0.15,usRetail:35.00,source:"janaushadhi",usBrand:"Cipro"},
+  {name:"Ciprofloxacin 500mg",generic:"Ciprofloxacin",cat:"Antibiotics",pack:"10 tablets",indiaINR:24.99,indiaUSD:0.30,usRetail:55.00,source:"janaushadhi",usBrand:"Cipro"},
+  {name:"Doxycycline 100mg",generic:"Doxycycline",cat:"Antibiotics",pack:"10 capsules",indiaINR:18.00,indiaUSD:0.22,usRetail:28.00,source:"janaushadhi",usBrand:"Vibramycin"},
+  {name:"Metronidazole 400mg",generic:"Metronidazole",cat:"Antibiotics",pack:"10 tablets",indiaINR:8.00,indiaUSD:0.10,usRetail:18.00,source:"janaushadhi",usBrand:"Flagyl"},
+  {name:"Cephalexin 500mg",generic:"Cephalexin",cat:"Antibiotics",pack:"10 capsules",indiaINR:42.00,indiaUSD:0.50,usRetail:30.00,source:"janaushadhi",usBrand:"Keflex"},
+  {name:"Levofloxacin 500mg",generic:"Levofloxacin",cat:"Antibiotics",pack:"10 tablets",indiaINR:45.00,indiaUSD:0.54,usRetail:55.00,source:"janaushadhi",usBrand:"Levaquin"},
+  {name:"Clindamycin 300mg",generic:"Clindamycin",cat:"Antibiotics",pack:"10 capsules",indiaINR:108.00,indiaUSD:1.30,usRetail:72.00,source:"tata1mg",usBrand:"Cleocin"},
+  {name:"Linezolid 600mg",generic:"Linezolid",cat:"Antibiotics",pack:"10 tablets",indiaINR:165.00,indiaUSD:1.98,usRetail:2800.00,source:"janaushadhi",usBrand:"Zyvox"},
+  {name:"Cefixime 200mg",generic:"Cefixime",cat:"Antibiotics",pack:"10 tablets",indiaINR:32.00,indiaUSD:0.38,usRetail:85.00,source:"janaushadhi",usBrand:"Suprax"},
+  {name:"Cefpodoxime 200mg",generic:"Cefpodoxime",cat:"Antibiotics",pack:"10 tablets",indiaINR:68.00,indiaUSD:0.82,usRetail:95.00,source:"janaushadhi",usBrand:"Vantin"},
+  {name:"Nitrofurantoin 100mg",generic:"Nitrofurantoin",cat:"Antibiotics",pack:"10 capsules",indiaINR:25.00,indiaUSD:0.30,usRetail:42.00,source:"janaushadhi",usBrand:"Macrobid"},
+  {name:"Ofloxacin 200mg",generic:"Ofloxacin",cat:"Antibiotics",pack:"10 tablets",indiaINR:18.00,indiaUSD:0.22,usRetail:48.00,source:"janaushadhi",usBrand:"Floxin"},
+  {name:"Norfloxacin 400mg",generic:"Norfloxacin",cat:"Antibiotics",pack:"10 tablets",indiaINR:14.00,indiaUSD:0.17,usRetail:38.00,source:"janaushadhi",usBrand:"Noroxin"},
+  {name:"Cotrimoxazole 480mg",generic:"Sulfamethoxazole+Trimethoprim",cat:"Antibiotics",pack:"10 tablets",indiaINR:6.00,indiaUSD:0.07,usRetail:22.00,source:"janaushadhi",usBrand:"Bactrim"},
+  {name:"Cefuroxime 500mg",generic:"Cefuroxime",cat:"Antibiotics",pack:"10 tablets",indiaINR:120.00,indiaUSD:1.44,usRetail:95.00,source:"indian-generic",usBrand:"Ceftin"},
+
+  // ══════ PAIN & ANTI-INFLAMMATORY ══════
+  {name:"Paracetamol 500mg",generic:"Acetaminophen",cat:"Pain Relief",pack:"10 tablets",indiaINR:3.00,indiaUSD:0.04,usRetail:8.00,source:"janaushadhi",usBrand:"Tylenol"},
+  {name:"Paracetamol 650mg",generic:"Acetaminophen",cat:"Pain Relief",pack:"10 tablets",indiaINR:5.00,indiaUSD:0.06,usRetail:10.00,source:"janaushadhi",usBrand:"Tylenol"},
+  {name:"Ibuprofen 400mg",generic:"Ibuprofen",cat:"Pain Relief",pack:"10 tablets",indiaINR:6.00,indiaUSD:0.07,usRetail:12.00,source:"janaushadhi",usBrand:"Advil"},
+  {name:"Diclofenac 50mg",generic:"Diclofenac Sodium",cat:"Pain Relief",pack:"10 tablets",indiaINR:4.50,indiaUSD:0.05,usRetail:18.00,source:"janaushadhi",usBrand:"Voltaren"},
+  {name:"Naproxen 250mg",generic:"Naproxen",cat:"Pain Relief",pack:"10 tablets",indiaINR:12.00,indiaUSD:0.14,usRetail:22.00,source:"janaushadhi",usBrand:"Aleve"},
+  {name:"Tramadol 50mg",generic:"Tramadol",cat:"Pain Relief",pack:"10 tablets",indiaINR:15.00,indiaUSD:0.18,usRetail:35.00,source:"janaushadhi",usBrand:"Ultram"},
+  {name:"Gabapentin 300mg",generic:"Gabapentin",cat:"Pain Relief",pack:"10 capsules",indiaINR:32.00,indiaUSD:0.38,usRetail:48.00,source:"janaushadhi",usBrand:"Neurontin"},
+  {name:"Pregabalin 75mg",generic:"Pregabalin",cat:"Pain Relief",pack:"10 capsules",indiaINR:35.00,indiaUSD:0.42,usRetail:82.00,source:"janaushadhi",usBrand:"Lyrica"},
+  {name:"Pregabalin 150mg",generic:"Pregabalin",cat:"Pain Relief",pack:"10 capsules",indiaINR:65.00,indiaUSD:0.78,usRetail:152.00,source:"tata1mg",usBrand:"Lyrica"},
+  {name:"Paracetamol + Tramadol",generic:"Acetaminophen+Tramadol",cat:"Pain Relief",pack:"10 tablets",indiaINR:13.20,indiaUSD:0.16,usRetail:45.00,source:"janaushadhi",usBrand:"Ultracet"},
+  {name:"Aceclofenac 100mg",generic:"Aceclofenac",cat:"Pain Relief",pack:"10 tablets",indiaINR:12.00,indiaUSD:0.14,usRetail:28.00,source:"janaushadhi",usBrand:"Generic"},
+  {name:"Piroxicam 20mg",generic:"Piroxicam",cat:"Pain Relief",pack:"10 capsules",indiaINR:8.00,indiaUSD:0.10,usRetail:35.00,source:"janaushadhi",usBrand:"Feldene"},
+  {name:"Indomethacin 25mg",generic:"Indomethacin",cat:"Pain Relief",pack:"10 capsules",indiaINR:5.00,indiaUSD:0.06,usRetail:22.00,source:"janaushadhi",usBrand:"Indocin"},
+  {name:"Etoricoxib 60mg",generic:"Etoricoxib",cat:"Pain Relief",pack:"10 tablets",indiaINR:50.00,indiaUSD:0.60,usRetail:120.00,source:"tata1mg",usBrand:"Arcoxia"},
+
+  // ══════ GASTROINTESTINAL ══════
+  {name:"Omeprazole 20mg",generic:"Omeprazole",cat:"Gastrointestinal",pack:"10 capsules",indiaINR:8.00,indiaUSD:0.10,usRetail:25.00,source:"janaushadhi",usBrand:"Prilosec"},
+  {name:"Pantoprazole 40mg",generic:"Pantoprazole",cat:"Gastrointestinal",pack:"10 tablets",indiaINR:10.93,indiaUSD:0.13,usRetail:82.00,source:"janaushadhi",usBrand:"Protonix"},
+  {name:"Ranitidine 150mg",generic:"Ranitidine",cat:"Gastrointestinal",pack:"10 tablets",indiaINR:6.39,indiaUSD:0.08,usRetail:18.00,source:"janaushadhi",usBrand:"Zantac"},
+  {name:"Ranitidine 300mg",generic:"Ranitidine",cat:"Gastrointestinal",pack:"10 tablets",indiaINR:7.10,indiaUSD:0.09,usRetail:25.00,source:"janaushadhi",usBrand:"Zantac"},
+  {name:"Domperidone 10mg",generic:"Domperidone",cat:"Gastrointestinal",pack:"10 tablets",indiaINR:4.00,indiaUSD:0.05,usRetail:45.00,source:"janaushadhi",usBrand:"Motilium"},
+  {name:"Ondansetron 4mg",generic:"Ondansetron",cat:"Gastrointestinal",pack:"10 tablets",indiaINR:18.00,indiaUSD:0.22,usRetail:412.00,source:"janaushadhi",usBrand:"Zofran"},
+  {name:"Rabeprazole 20mg",generic:"Rabeprazole",cat:"Gastrointestinal",pack:"10 tablets",indiaINR:22.00,indiaUSD:0.26,usRetail:65.00,source:"janaushadhi",usBrand:"Aciphex"},
+  {name:"Esomeprazole 40mg",generic:"Esomeprazole",cat:"Gastrointestinal",pack:"10 capsules",indiaINR:28.00,indiaUSD:0.34,usRetail:72.00,source:"janaushadhi",usBrand:"Nexium"},
+  {name:"Sucralfate 1g",generic:"Sucralfate",cat:"Gastrointestinal",pack:"10 tablets",indiaINR:14.00,indiaUSD:0.17,usRetail:32.00,source:"janaushadhi",usBrand:"Carafate"},
+  {name:"Loperamide 2mg",generic:"Loperamide",cat:"Gastrointestinal",pack:"10 tablets",indiaINR:5.00,indiaUSD:0.06,usRetail:8.00,source:"janaushadhi",usBrand:"Imodium"},
+  {name:"Metoclopramide 10mg",generic:"Metoclopramide",cat:"Gastrointestinal",pack:"10 tablets",indiaINR:4.00,indiaUSD:0.05,usRetail:15.00,source:"janaushadhi",usBrand:"Reglan"},
+  {name:"Mesalamine 400mg",generic:"Mesalamine",cat:"Gastrointestinal",pack:"10 tablets",indiaINR:37.00,indiaUSD:0.44,usRetail:280.00,source:"janaushadhi",usBrand:"Asacol"},
+  {name:"Lansoprazole 30mg",generic:"Lansoprazole",cat:"Gastrointestinal",pack:"10 capsules",indiaINR:25.00,indiaUSD:0.30,usRetail:38.00,source:"janaushadhi",usBrand:"Prevacid"},
+
+  // ══════ RESPIRATORY ══════
+  {name:"Salbutamol Inhaler",generic:"Albuterol",cat:"Respiratory",pack:"200 doses",indiaINR:42.00,indiaUSD:0.50,usRetail:75.00,source:"janaushadhi",usBrand:"ProAir/Ventolin"},
+  {name:"Montelukast 10mg",generic:"Montelukast",cat:"Respiratory",pack:"10 tablets",indiaINR:28.00,indiaUSD:0.34,usRetail:35.00,source:"janaushadhi",usBrand:"Singulair"},
+  {name:"Cetirizine 10mg",generic:"Cetirizine",cat:"Respiratory",pack:"10 tablets",indiaINR:1.84,indiaUSD:0.02,usRetail:15.00,source:"janaushadhi",usBrand:"Zyrtec"},
+  {name:"Loratadine 10mg",generic:"Loratadine",cat:"Respiratory",pack:"10 tablets",indiaINR:8.00,indiaUSD:0.10,usRetail:22.00,source:"janaushadhi",usBrand:"Claritin"},
+  {name:"Fexofenadine 120mg",generic:"Fexofenadine",cat:"Respiratory",pack:"10 tablets",indiaINR:30.00,indiaUSD:0.36,usRetail:28.00,source:"janaushadhi",usBrand:"Allegra"},
+  {name:"Levocetirizine 5mg",generic:"Levocetirizine",cat:"Respiratory",pack:"10 tablets",indiaINR:3.50,indiaUSD:0.04,usRetail:18.00,source:"janaushadhi",usBrand:"Xyzal"},
+  {name:"Budesonide Inhaler 200mcg",generic:"Budesonide",cat:"Respiratory",pack:"200 doses",indiaINR:150.00,indiaUSD:1.80,usRetail:285.00,source:"tata1mg",usBrand:"Pulmicort"},
+  {name:"Montelukast + Fexofenadine",generic:"Montelukast+Fexofenadine",cat:"Respiratory",pack:"10 tablets",indiaINR:55.89,indiaUSD:0.67,usRetail:58.00,source:"janaushadhi",usBrand:"Combination"},
+  {name:"Theophylline 200mg SR",generic:"Theophylline",cat:"Respiratory",pack:"10 tablets",indiaINR:10.00,indiaUSD:0.12,usRetail:32.00,source:"janaushadhi",usBrand:"Theo-24"},
+  {name:"Ipratropium Inhaler",generic:"Ipratropium Bromide",cat:"Respiratory",pack:"200 doses",indiaINR:65.00,indiaUSD:0.78,usRetail:320.00,source:"janaushadhi",usBrand:"Atrovent"},
+  {name:"Fluticasone+Salmeterol Inhaler",generic:"Fluticasone+Salmeterol",cat:"Respiratory",pack:"1 inhaler",indiaINR:180.00,indiaUSD:2.16,usRetail:380.00,source:"indian-generic",usBrand:"Advair"},
+  {name:"Budesonide+Formoterol Inhaler",generic:"Budesonide+Formoterol",cat:"Respiratory",pack:"1 inhaler",indiaINR:150.00,indiaUSD:1.80,usRetail:365.00,source:"tata1mg",usBrand:"Symbicort"},
+  {name:"Chlorpheniramine 4mg",generic:"Chlorpheniramine",cat:"Respiratory",pack:"10 tablets",indiaINR:2.00,indiaUSD:0.02,usRetail:8.00,source:"janaushadhi",usBrand:"Chlor-Trimeton"},
+  {name:"Ambroxol 30mg",generic:"Ambroxol",cat:"Respiratory",pack:"10 tablets",indiaINR:6.00,indiaUSD:0.07,usRetail:18.00,source:"janaushadhi",usBrand:"Mucosolvan"},
+
+  // ══════ MENTAL HEALTH ══════
+  {name:"Sertraline 50mg",generic:"Sertraline",cat:"Mental Health",pack:"10 tablets",indiaINR:18.00,indiaUSD:0.22,usRetail:76.00,source:"janaushadhi",usBrand:"Zoloft"},
+  {name:"Fluoxetine 20mg",generic:"Fluoxetine",cat:"Mental Health",pack:"10 capsules",indiaINR:8.00,indiaUSD:0.10,usRetail:38.00,source:"janaushadhi",usBrand:"Prozac"},
+  {name:"Escitalopram 10mg",generic:"Escitalopram",cat:"Mental Health",pack:"10 tablets",indiaINR:22.00,indiaUSD:0.26,usRetail:35.00,source:"janaushadhi",usBrand:"Lexapro"},
+  {name:"Amitriptyline 25mg",generic:"Amitriptyline",cat:"Mental Health",pack:"10 tablets",indiaINR:3.50,indiaUSD:0.04,usRetail:15.00,source:"janaushadhi",usBrand:"Elavil"},
+  {name:"Olanzapine 5mg",generic:"Olanzapine",cat:"Mental Health",pack:"10 tablets",indiaINR:15.00,indiaUSD:0.18,usRetail:65.00,source:"janaushadhi",usBrand:"Zyprexa"},
+  {name:"Olanzapine 10mg",generic:"Olanzapine",cat:"Mental Health",pack:"10 tablets",indiaINR:25.00,indiaUSD:0.30,usRetail:110.00,source:"janaushadhi",usBrand:"Zyprexa"},
+  {name:"Risperidone 2mg",generic:"Risperidone",cat:"Mental Health",pack:"10 tablets",indiaINR:6.00,indiaUSD:0.07,usRetail:28.00,source:"janaushadhi",usBrand:"Risperdal"},
+  {name:"Risperidone 4mg",generic:"Risperidone",cat:"Mental Health",pack:"10 tablets",indiaINR:9.56,indiaUSD:0.11,usRetail:45.00,source:"janaushadhi",usBrand:"Risperdal"},
+  {name:"Quetiapine 100mg",generic:"Quetiapine",cat:"Mental Health",pack:"10 tablets",indiaINR:33.50,indiaUSD:0.40,usRetail:85.00,source:"janaushadhi",usBrand:"Seroquel"},
+  {name:"Alprazolam 0.5mg",generic:"Alprazolam",cat:"Mental Health",pack:"10 tablets",indiaINR:5.00,indiaUSD:0.06,usRetail:22.00,source:"janaushadhi",usBrand:"Xanax"},
+  {name:"Clonazepam 0.5mg",generic:"Clonazepam",cat:"Mental Health",pack:"10 tablets",indiaINR:4.50,indiaUSD:0.05,usRetail:18.00,source:"janaushadhi",usBrand:"Klonopin"},
+  {name:"Lorazepam 2mg",generic:"Lorazepam",cat:"Mental Health",pack:"10 tablets",indiaINR:6.00,indiaUSD:0.07,usRetail:25.00,source:"janaushadhi",usBrand:"Ativan"},
+  {name:"Lithium 300mg",generic:"Lithium Carbonate",cat:"Mental Health",pack:"10 tablets",indiaINR:8.00,indiaUSD:0.10,usRetail:28.00,source:"janaushadhi",usBrand:"Lithobid"},
+  {name:"Valproate 500mg",generic:"Sodium Valproate",cat:"Mental Health",pack:"10 tablets",indiaINR:15.00,indiaUSD:0.18,usRetail:42.00,source:"janaushadhi",usBrand:"Depakote"},
+  {name:"Carbamazepine 200mg",generic:"Carbamazepine",cat:"Mental Health",pack:"10 tablets",indiaINR:6.00,indiaUSD:0.07,usRetail:30.00,source:"janaushadhi",usBrand:"Tegretol"},
+  {name:"Phenytoin 100mg",generic:"Phenytoin",cat:"Mental Health",pack:"10 tablets",indiaINR:3.50,indiaUSD:0.04,usRetail:18.00,source:"janaushadhi",usBrand:"Dilantin"},
+  {name:"Desvenlafaxine 50mg",generic:"Desvenlafaxine",cat:"Mental Health",pack:"10 tablets",indiaINR:444.00,indiaUSD:5.33,usRetail:420.00,source:"tata1mg",usBrand:"Pristiq"},
+  {name:"Duloxetine 30mg",generic:"Duloxetine",cat:"Mental Health",pack:"10 capsules",indiaINR:35.00,indiaUSD:0.42,usRetail:52.00,source:"janaushadhi",usBrand:"Cymbalta"},
+  {name:"Mirtazapine 15mg",generic:"Mirtazapine",cat:"Mental Health",pack:"10 tablets",indiaINR:20.00,indiaUSD:0.24,usRetail:32.00,source:"janaushadhi",usBrand:"Remeron"},
+  {name:"Haloperidol 5mg",generic:"Haloperidol",cat:"Mental Health",pack:"10 tablets",indiaINR:3.00,indiaUSD:0.04,usRetail:15.00,source:"janaushadhi",usBrand:"Haldol"},
+
+  // ══════ THYROID & HORMONES ══════
+  {name:"Levothyroxine 50mcg",generic:"Levothyroxine",cat:"Thyroid & Hormones",pack:"100 tablets",indiaINR:113.00,indiaUSD:1.36,usRetail:75.00,source:"tata1mg",usBrand:"Synthroid"},
+  {name:"Levothyroxine 100mcg",generic:"Levothyroxine",cat:"Thyroid & Hormones",pack:"100 tablets",indiaINR:130.00,indiaUSD:1.56,usRetail:85.00,source:"tata1mg",usBrand:"Synthroid"},
+  {name:"Prednisolone 5mg",generic:"Prednisolone",cat:"Thyroid & Hormones",pack:"10 tablets",indiaINR:3.50,indiaUSD:0.04,usRetail:72.00,source:"janaushadhi",usBrand:"Prelone"},
+  {name:"Prednisolone 10mg",generic:"Prednisolone",cat:"Thyroid & Hormones",pack:"10 tablets",indiaINR:6.00,indiaUSD:0.07,usRetail:85.00,source:"janaushadhi",usBrand:"Prelone"},
+  {name:"Dexamethasone 0.5mg",generic:"Dexamethasone",cat:"Thyroid & Hormones",pack:"10 tablets",indiaINR:3.00,indiaUSD:0.04,usRetail:28.00,source:"janaushadhi",usBrand:"Decadron"},
+  {name:"Hydrocortisone 10mg",generic:"Hydrocortisone",cat:"Thyroid & Hormones",pack:"10 tablets",indiaINR:50.00,indiaUSD:0.60,usRetail:42.00,source:"tata1mg",usBrand:"Cortef"},
+  {name:"Methylprednisolone 4mg",generic:"Methylprednisolone",cat:"Thyroid & Hormones",pack:"10 tablets",indiaINR:35.00,indiaUSD:0.42,usRetail:45.00,source:"tata1mg",usBrand:"Medrol"},
+  {name:"Tamoxifen 20mg",generic:"Tamoxifen",cat:"Thyroid & Hormones",pack:"10 tablets",indiaINR:12.00,indiaUSD:0.14,usRetail:48.00,source:"janaushadhi",usBrand:"Nolvadex"},
+  {name:"Letrozole 2.5mg",generic:"Letrozole",cat:"Thyroid & Hormones",pack:"10 tablets",indiaINR:85.00,indiaUSD:1.02,usRetail:120.00,source:"tata1mg",usBrand:"Femara"},
+  {name:"Conjugated Estrogen 0.625mg",generic:"Conjugated Estrogen",cat:"Thyroid & Hormones",pack:"28 tablets",indiaINR:195.00,indiaUSD:2.34,usRetail:180.00,source:"tata1mg",usBrand:"Premarin"},
+  {name:"Progesterone 200mg",generic:"Progesterone",cat:"Thyroid & Hormones",pack:"10 capsules",indiaINR:210.00,indiaUSD:2.52,usRetail:125.00,source:"indian-generic",usBrand:"Prometrium"},
+  {name:"Tamsulosin 0.4mg",generic:"Tamsulosin",cat:"Thyroid & Hormones",pack:"10 capsules",indiaINR:18.00,indiaUSD:0.22,usRetail:32.00,source:"janaushadhi",usBrand:"Flomax"},
+  {name:"Finasteride 5mg",generic:"Finasteride",cat:"Thyroid & Hormones",pack:"10 tablets",indiaINR:28.00,indiaUSD:0.34,usRetail:48.00,source:"janaushadhi",usBrand:"Proscar"},
+
+  // ══════ ANTI-INFECTIVES / ANTIFUNGAL ══════
+  {name:"Fluconazole 150mg",generic:"Fluconazole",cat:"Anti-Infective",pack:"1 tablet",indiaINR:9.00,indiaUSD:0.11,usRetail:18.00,source:"janaushadhi",usBrand:"Diflucan"},
+  {name:"Fluconazole 200mg",generic:"Fluconazole",cat:"Anti-Infective",pack:"10 tablets",indiaINR:85.00,indiaUSD:1.02,usRetail:125.00,source:"tata1mg",usBrand:"Diflucan"},
+  {name:"Itraconazole 100mg",generic:"Itraconazole",cat:"Anti-Infective",pack:"4 capsules",indiaINR:60.00,indiaUSD:0.72,usRetail:85.00,source:"janaushadhi",usBrand:"Sporanox"},
+  {name:"Ketoconazole Shampoo 2%",generic:"Ketoconazole",cat:"Anti-Infective",pack:"100ml",indiaINR:57.00,indiaUSD:0.68,usRetail:35.00,source:"janaushadhi",usBrand:"Nizoral"},
+  {name:"Clotrimazole Cream 1%",generic:"Clotrimazole",cat:"Anti-Infective",pack:"15g tube",indiaINR:12.00,indiaUSD:0.14,usRetail:12.00,source:"janaushadhi",usBrand:"Lotrimin"},
+  {name:"Terbinafine 250mg",generic:"Terbinafine",cat:"Anti-Infective",pack:"10 tablets",indiaINR:65.00,indiaUSD:0.78,usRetail:42.00,source:"tata1mg",usBrand:"Lamisil"},
+  {name:"Albendazole 400mg",generic:"Albendazole",cat:"Anti-Infective",pack:"1 tablet",indiaINR:4.00,indiaUSD:0.05,usRetail:48.00,source:"janaushadhi",usBrand:"Albenza"},
+  {name:"Ivermectin 12mg",generic:"Ivermectin",cat:"Anti-Infective",pack:"1 tablet",indiaINR:10.00,indiaUSD:0.12,usRetail:38.00,source:"janaushadhi",usBrand:"Stromectol"},
+  {name:"Acyclovir 400mg",generic:"Acyclovir",cat:"Anti-Infective",pack:"10 tablets",indiaINR:22.00,indiaUSD:0.26,usRetail:32.00,source:"janaushadhi",usBrand:"Zovirax"},
+  {name:"Voriconazole 200mg",generic:"Voriconazole",cat:"Anti-Infective",pack:"10 tablets",indiaINR:350.00,indiaUSD:4.20,usRetail:1800.00,source:"tata1mg",usBrand:"Vfend"},
+
+  // ══════ VITAMINS & SUPPLEMENTS ══════
+  {name:"Folic Acid 5mg",generic:"Folic Acid",cat:"Vitamins",pack:"30 tablets",indiaINR:5.00,indiaUSD:0.06,usRetail:8.00,source:"janaushadhi",usBrand:"Folic Acid"},
+  {name:"Ferrous Sulfate 200mg",generic:"Ferrous Sulfate",cat:"Vitamins",pack:"10 tablets",indiaINR:4.50,indiaUSD:0.05,usRetail:8.00,source:"janaushadhi",usBrand:"Feosol"},
+  {name:"Calcium + Vitamin D3",generic:"Calcium Carbonate+D3",cat:"Vitamins",pack:"15 tablets",indiaINR:18.00,indiaUSD:0.22,usRetail:12.00,source:"janaushadhi",usBrand:"Caltrate"},
+  {name:"Vitamin B12 (Methylcobalamin)",generic:"Methylcobalamin",cat:"Vitamins",pack:"10 tablets",indiaINR:10.00,indiaUSD:0.12,usRetail:15.00,source:"janaushadhi",usBrand:"Generic B12"},
+  {name:"B-Complex Tablets",generic:"Vitamin B Complex",cat:"Vitamins",pack:"20 tablets",indiaINR:8.00,indiaUSD:0.10,usRetail:10.00,source:"janaushadhi",usBrand:"B-Complex"},
+  {name:"Multivitamin Tablets",generic:"Multivitamins+Minerals",cat:"Vitamins",pack:"10 tablets",indiaINR:10.00,indiaUSD:0.12,usRetail:15.00,source:"janaushadhi",usBrand:"Centrum"},
+  {name:"Zinc Sulfate 20mg",generic:"Zinc Sulfate",cat:"Vitamins",pack:"10 tablets",indiaINR:4.00,indiaUSD:0.05,usRetail:8.00,source:"janaushadhi",usBrand:"Generic Zinc"},
+  {name:"Vitamin C 500mg",generic:"Ascorbic Acid",cat:"Vitamins",pack:"10 tablets",indiaINR:5.00,indiaUSD:0.06,usRetail:8.00,source:"janaushadhi",usBrand:"Generic Vit C"},
+  {name:"Iron + Folic Acid",generic:"Ferrous Fumarate+Folic Acid",cat:"Vitamins",pack:"10 tablets",indiaINR:3.50,indiaUSD:0.04,usRetail:10.00,source:"janaushadhi",usBrand:"Combination"},
+  {name:"Vitamin D3 60000 IU",generic:"Cholecalciferol",cat:"Vitamins",pack:"4 capsules",indiaINR:30.00,indiaUSD:0.36,usRetail:18.00,source:"janaushadhi",usBrand:"Drisdol"},
+
+  // ══════ DERMATOLOGY ══════
+  {name:"Betamethasone Cream 0.05%",generic:"Betamethasone Valerate",cat:"Dermatology",pack:"15g tube",indiaINR:12.00,indiaUSD:0.14,usRetail:35.00,source:"janaushadhi",usBrand:"Diprolene"},
+  {name:"Mupirocin Ointment 2%",generic:"Mupirocin",cat:"Dermatology",pack:"5g tube",indiaINR:18.00,indiaUSD:0.22,usRetail:77.00,source:"janaushadhi",usBrand:"Bactroban"},
+  {name:"Permethrin Cream 5%",generic:"Permethrin",cat:"Dermatology",pack:"30g tube",indiaINR:25.00,indiaUSD:0.30,usRetail:32.00,source:"janaushadhi",usBrand:"Elimite"},
+  {name:"Clobetasol Cream 0.05%",generic:"Clobetasol Propionate",cat:"Dermatology",pack:"15g tube",indiaINR:18.00,indiaUSD:0.22,usRetail:55.00,source:"janaushadhi",usBrand:"Temovate"},
+  {name:"Silver Sulfadiazine 1%",generic:"Silver Sulfadiazine",cat:"Dermatology",pack:"15g tube",indiaINR:10.00,indiaUSD:0.12,usRetail:28.00,source:"janaushadhi",usBrand:"Silvadene"},
+  {name:"Minoxidil Solution 5%",generic:"Minoxidil",cat:"Dermatology",pack:"60ml",indiaINR:140.00,indiaUSD:1.68,usRetail:35.00,source:"tata1mg",usBrand:"Rogaine"},
+  {name:"Isotretinoin 20mg",generic:"Isotretinoin",cat:"Dermatology",pack:"10 capsules",indiaINR:120.00,indiaUSD:1.44,usRetail:380.00,source:"tata1mg",usBrand:"Accutane"},
+
+  // ══════ OPHTHALMOLOGY ══════
+  {name:"Timolol Eye Drops 0.5%",generic:"Timolol Maleate",cat:"Ophthalmology",pack:"5ml",indiaINR:12.00,indiaUSD:0.14,usRetail:35.00,source:"janaushadhi",usBrand:"Timoptic"},
+  {name:"Latanoprost Eye Drops",generic:"Latanoprost",cat:"Ophthalmology",pack:"2.5ml",indiaINR:120.00,indiaUSD:1.44,usRetail:95.00,source:"tata1mg",usBrand:"Xalatan"},
+  {name:"Ciprofloxacin Eye Drops 0.3%",generic:"Ciprofloxacin",cat:"Ophthalmology",pack:"5ml",indiaINR:10.00,indiaUSD:0.12,usRetail:22.00,source:"janaushadhi",usBrand:"Ciloxan"},
+  {name:"Tobramycin Eye Drops",generic:"Tobramycin",cat:"Ophthalmology",pack:"5ml",indiaINR:15.00,indiaUSD:0.18,usRetail:45.00,source:"janaushadhi",usBrand:"Tobrex"},
+  {name:"Brimonidine Eye Drops 0.2%",generic:"Brimonidine",cat:"Ophthalmology",pack:"5ml",indiaINR:55.00,indiaUSD:0.66,usRetail:65.00,source:"janaushadhi",usBrand:"Alphagan"},
+  {name:"Dorzolamide Eye Drops 2%",generic:"Dorzolamide",cat:"Ophthalmology",pack:"5ml",indiaINR:80.00,indiaUSD:0.96,usRetail:120.00,source:"tata1mg",usBrand:"Trusopt"},
+
+  // ══════ ONCOLOGY ══════
+  {name:"Imatinib 400mg",generic:"Imatinib",cat:"Oncology",pack:"10 tablets",indiaINR:280.00,indiaUSD:3.36,usRetail:13200.00,source:"janaushadhi",usBrand:"Gleevec"},
+  {name:"Capecitabine 500mg",generic:"Capecitabine",cat:"Oncology",pack:"10 tablets",indiaINR:120.00,indiaUSD:1.44,usRetail:2500.00,source:"janaushadhi",usBrand:"Xeloda"},
+  {name:"Methotrexate 2.5mg",generic:"Methotrexate",cat:"Oncology",pack:"10 tablets",indiaINR:8.00,indiaUSD:0.10,usRetail:45.00,source:"janaushadhi",usBrand:"Trexall"},
+  {name:"Cyclophosphamide 50mg",generic:"Cyclophosphamide",cat:"Oncology",pack:"10 tablets",indiaINR:22.00,indiaUSD:0.26,usRetail:180.00,source:"janaushadhi",usBrand:"Cytoxan"},
+  {name:"Hydroxyurea 500mg",generic:"Hydroxyurea",cat:"Oncology",pack:"10 capsules",indiaINR:18.00,indiaUSD:0.22,usRetail:85.00,source:"janaushadhi",usBrand:"Hydrea"},
+  {name:"Anastrozole 1mg",generic:"Anastrozole",cat:"Oncology",pack:"10 tablets",indiaINR:45.00,indiaUSD:0.54,usRetail:350.00,source:"janaushadhi",usBrand:"Arimidex"},
+  {name:"Bicalutamide 50mg",generic:"Bicalutamide",cat:"Oncology",pack:"10 tablets",indiaINR:90.00,indiaUSD:1.08,usRetail:280.00,source:"tata1mg",usBrand:"Casodex"},
+
+  // ══════ HIV / ANTIRETROVIRAL ══════
+  {name:"Tenofovir+Lamivudine+Efavirenz",generic:"TLE Regimen",cat:"HIV/Antiretroviral",pack:"30 tablets",indiaINR:300.00,indiaUSD:3.60,usRetail:2800.00,source:"indian-generic",usBrand:"Atripla equivalent"},
+  {name:"Zidovudine 300mg",generic:"Zidovudine",cat:"HIV/Antiretroviral",pack:"10 tablets",indiaINR:35.00,indiaUSD:0.42,usRetail:350.00,source:"janaushadhi",usBrand:"Retrovir"},
+  {name:"Nevirapine 200mg",generic:"Nevirapine",cat:"HIV/Antiretroviral",pack:"10 tablets",indiaINR:12.00,indiaUSD:0.14,usRetail:420.00,source:"janaushadhi",usBrand:"Viramune"},
+  {name:"Lamivudine 150mg",generic:"Lamivudine",cat:"HIV/Antiretroviral",pack:"10 tablets",indiaINR:18.00,indiaUSD:0.22,usRetail:280.00,source:"janaushadhi",usBrand:"Epivir"},
+  {name:"Efavirenz 600mg",generic:"Efavirenz",cat:"HIV/Antiretroviral",pack:"10 tablets",indiaINR:65.00,indiaUSD:0.78,usRetail:680.00,source:"janaushadhi",usBrand:"Sustiva"},
+
+  // ══════ WOMEN'S HEALTH ══════
+  {name:"Oral Contraceptive (Levonorgestrel)",generic:"Levonorgestrel+Ethinylestradiol",cat:"Women's Health",pack:"21 tablets",indiaINR:5.00,indiaUSD:0.06,usRetail:35.00,source:"janaushadhi",usBrand:"Plan B/OC"},
+  {name:"Misoprostol 200mcg",generic:"Misoprostol",cat:"Women's Health",pack:"4 tablets",indiaINR:12.00,indiaUSD:0.14,usRetail:55.00,source:"janaushadhi",usBrand:"Cytotec"},
+  {name:"Tranexamic Acid 500mg",generic:"Tranexamic Acid",cat:"Women's Health",pack:"10 tablets",indiaINR:35.00,indiaUSD:0.42,usRetail:68.00,source:"janaushadhi",usBrand:"Lysteda"},
+  {name:"Mefenamic Acid 500mg",generic:"Mefenamic Acid",cat:"Women's Health",pack:"10 tablets",indiaINR:8.00,indiaUSD:0.10,usRetail:45.00,source:"janaushadhi",usBrand:"Ponstel"},
+  {name:"Clomifene 50mg",generic:"Clomiphene Citrate",cat:"Women's Health",pack:"10 tablets",indiaINR:22.00,indiaUSD:0.26,usRetail:42.00,source:"janaushadhi",usBrand:"Clomid"},
+  {name:"Norethisterone 5mg",generic:"Norethindrone",cat:"Women's Health",pack:"10 tablets",indiaINR:8.00,indiaUSD:0.10,usRetail:28.00,source:"janaushadhi",usBrand:"Aygestin"},
+
+  // ══════ MISCELLANEOUS / OTHER ══════
+  {name:"Methotrexate 7.5mg (RA)",generic:"Methotrexate",cat:"Autoimmune",pack:"10 tablets",indiaINR:15.00,indiaUSD:0.18,usRetail:55.00,source:"janaushadhi",usBrand:"Trexall"},
+  {name:"Sulfasalazine 500mg",generic:"Sulfasalazine",cat:"Autoimmune",pack:"10 tablets",indiaINR:37.00,indiaUSD:0.44,usRetail:85.00,source:"janaushadhi",usBrand:"Azulfidine"},
+  {name:"Hydroxychloroquine 200mg",generic:"Hydroxychloroquine",cat:"Autoimmune",pack:"10 tablets",indiaINR:22.00,indiaUSD:0.26,usRetail:35.00,source:"janaushadhi",usBrand:"Plaquenil"},
+  {name:"Tofacitinib 5mg",generic:"Tofacitinib",cat:"Autoimmune",pack:"10 tablets",indiaINR:440.00,indiaUSD:5.28,usRetail:5800.00,source:"tata1mg",usBrand:"Xeljanz"},
+  {name:"Allopurinol 100mg",generic:"Allopurinol",cat:"Autoimmune",pack:"10 tablets",indiaINR:3.50,indiaUSD:0.04,usRetail:12.00,source:"janaushadhi",usBrand:"Zyloprim"},
+  {name:"Colchicine 0.5mg",generic:"Colchicine",cat:"Autoimmune",pack:"10 tablets",indiaINR:8.00,indiaUSD:0.10,usRetail:45.00,source:"janaushadhi",usBrand:"Colcrys"},
+  {name:"Sildenafil 50mg",generic:"Sildenafil",cat:"Urology",pack:"4 tablets",indiaINR:40.00,indiaUSD:0.48,usRetail:420.00,source:"janaushadhi",usBrand:"Viagra"},
+  {name:"Tadalafil 10mg",generic:"Tadalafil",cat:"Urology",pack:"4 tablets",indiaINR:80.00,indiaUSD:0.96,usRetail:480.00,source:"tata1mg",usBrand:"Cialis"},
+  {name:"Oxybutynin 5mg",generic:"Oxybutynin",cat:"Urology",pack:"10 tablets",indiaINR:12.00,indiaUSD:0.14,usRetail:28.00,source:"janaushadhi",usBrand:"Ditropan"},
+  {name:"Baclofen 10mg",generic:"Baclofen",cat:"Muscle Relaxant",pack:"10 tablets",indiaINR:8.00,indiaUSD:0.10,usRetail:25.00,source:"janaushadhi",usBrand:"Lioresal"},
+  {name:"Chlorzoxazone 500mg",generic:"Chlorzoxazone",cat:"Muscle Relaxant",pack:"10 tablets",indiaINR:10.00,indiaUSD:0.12,usRetail:22.00,source:"janaushadhi",usBrand:"Parafon Forte"},
+  {name:"Nicotine Gum 2mg",generic:"Nicotine Polacrilex",cat:"Smoking Cessation",pack:"10 pieces",indiaINR:187.00,indiaUSD:2.24,usRetail:45.00,source:"tata1mg",usBrand:"Nicorette"},
+  {name:"Metformin 500mg SR",generic:"Metformin SR",cat:"Diabetes",pack:"10 tablets",indiaINR:5.00,indiaUSD:0.06,usRetail:15.00,source:"janaushadhi",usBrand:"Glucophage XR"},
+  {name:"Amlodipine+Atenolol",generic:"Amlodipine+Atenolol",cat:"Cardiovascular",pack:"10 tablets",indiaINR:10.00,indiaUSD:0.12,usRetail:38.00,source:"janaushadhi",usBrand:"Combination"},
+  {name:"Losartan+HCTZ 50/12.5mg",generic:"Losartan+Hydrochlorothiazide",cat:"Cardiovascular",pack:"10 tablets",indiaINR:15.00,indiaUSD:0.18,usRetail:42.00,source:"janaushadhi",usBrand:"Hyzaar"},
+  {name:"Telmisartan+Amlodipine 40/5mg",generic:"Telmisartan+Amlodipine",cat:"Cardiovascular",pack:"10 tablets",indiaINR:22.00,indiaUSD:0.26,usRetail:58.00,source:"janaushadhi",usBrand:"Twynsta"},
+  {name:"Enalapril+HCTZ 10/25mg",generic:"Enalapril+Hydrochlorothiazide",cat:"Cardiovascular",pack:"10 tablets",indiaINR:10.00,indiaUSD:0.12,usRetail:35.00,source:"janaushadhi",usBrand:"Vaseretic"},
+  {name:"Isosorbide Mononitrate 20mg",generic:"Isosorbide Mononitrate",cat:"Cardiovascular",pack:"10 tablets",indiaINR:6.00,indiaUSD:0.07,usRetail:22.00,source:"janaushadhi",usBrand:"Imdur"},
+  {name:"Bisoprolol 5mg",generic:"Bisoprolol",cat:"Cardiovascular",pack:"10 tablets",indiaINR:18.00,indiaUSD:0.22,usRetail:28.00,source:"janaushadhi",usBrand:"Zebeta"},
+  {name:"Amoxicillin 250mg",generic:"Amoxicillin",cat:"Antibiotics",pack:"10 capsules",indiaINR:12.00,indiaUSD:0.14,usRetail:10.00,source:"janaushadhi",usBrand:"Amoxil"},
+  {name:"Clarithromycin 500mg",generic:"Clarithromycin",cat:"Antibiotics",pack:"10 tablets",indiaINR:95.00,indiaUSD:1.14,usRetail:85.00,source:"tata1mg",usBrand:"Biaxin"},
+  {name:"Rifampicin 450mg",generic:"Rifampicin",cat:"Anti-Infective",pack:"10 capsules",indiaINR:30.00,indiaUSD:0.36,usRetail:180.00,source:"janaushadhi",usBrand:"Rifadin"},
+  {name:"Isoniazid 300mg",generic:"Isoniazid",cat:"Anti-Infective",pack:"10 tablets",indiaINR:5.00,indiaUSD:0.06,usRetail:35.00,source:"janaushadhi",usBrand:"Nydrazid"},
+  {name:"Ethambutol 400mg",generic:"Ethambutol",cat:"Anti-Infective",pack:"10 tablets",indiaINR:12.00,indiaUSD:0.14,usRetail:55.00,source:"janaushadhi",usBrand:"Myambutol"},
+  {name:"Pyrazinamide 500mg",generic:"Pyrazinamide",cat:"Anti-Infective",pack:"10 tablets",indiaINR:8.00,indiaUSD:0.10,usRetail:45.00,source:"janaushadhi",usBrand:"Generic PZA"},
+  {name:"Levetiracetam 500mg",generic:"Levetiracetam",cat:"Mental Health",pack:"10 tablets",indiaINR:35.00,indiaUSD:0.42,usRetail:65.00,source:"janaushadhi",usBrand:"Keppra"},
+  {name:"Topiramate 50mg",generic:"Topiramate",cat:"Mental Health",pack:"10 tablets",indiaINR:22.00,indiaUSD:0.26,usRetail:42.00,source:"janaushadhi",usBrand:"Topamax"},
+  {name:"Lamotrigine 50mg",generic:"Lamotrigine",cat:"Mental Health",pack:"10 tablets",indiaINR:15.00,indiaUSD:0.18,usRetail:35.00,source:"janaushadhi",usBrand:"Lamictal"},
+  {name:"Oxcarbazepine 300mg",generic:"Oxcarbazepine",cat:"Mental Health",pack:"10 tablets",indiaINR:28.00,indiaUSD:0.34,usRetail:58.00,source:"janaushadhi",usBrand:"Trileptal"},
+  {name:"Clobazam 10mg",generic:"Clobazam",cat:"Mental Health",pack:"10 tablets",indiaINR:12.00,indiaUSD:0.14,usRetail:120.00,source:"janaushadhi",usBrand:"Onfi"},
+  {name:"Propranolol 40mg",generic:"Propranolol",cat:"Cardiovascular",pack:"10 tablets",indiaINR:4.50,indiaUSD:0.05,usRetail:18.00,source:"janaushadhi",usBrand:"Inderal"},
+  {name:"Nifedipine 20mg SR",generic:"Nifedipine",cat:"Cardiovascular",pack:"10 tablets",indiaINR:8.00,indiaUSD:0.10,usRetail:25.00,source:"janaushadhi",usBrand:"Procardia"},
+  {name:"Verapamil 80mg",generic:"Verapamil",cat:"Cardiovascular",pack:"10 tablets",indiaINR:10.00,indiaUSD:0.12,usRetail:32.00,source:"janaushadhi",usBrand:"Calan"},
+  {name:"Digoxin 0.25mg",generic:"Digoxin",cat:"Cardiovascular",pack:"10 tablets",indiaINR:3.00,indiaUSD:0.04,usRetail:18.00,source:"janaushadhi",usBrand:"Lanoxin"},
+  {name:"ORS (Oral Rehydration Salts)",generic:"ORS WHO Formula",cat:"Gastrointestinal",pack:"1 sachet",indiaINR:2.50,indiaUSD:0.03,usRetail:5.00,source:"janaushadhi",usBrand:"Pedialyte equiv."},
+  {name:"Dicyclomine 20mg",generic:"Dicyclomine",cat:"Gastrointestinal",pack:"10 tablets",indiaINR:5.00,indiaUSD:0.06,usRetail:22.00,source:"janaushadhi",usBrand:"Bentyl"},
+  {name:"Ursodeoxycholic Acid 300mg",generic:"Ursodiol",cat:"Gastrointestinal",pack:"10 tablets",indiaINR:55.00,indiaUSD:0.66,usRetail:120.00,source:"janaushadhi",usBrand:"Actigall"},
+  {name:"Drotaverine 80mg",generic:"Drotaverine",cat:"Pain Relief",pack:"10 tablets",indiaINR:12.00,indiaUSD:0.14,usRetail:28.00,source:"janaushadhi",usBrand:"No-Spa"}
+];
+
+// Source labels
+var sourceLabels = {
+  'janaushadhi': 'Jan Aushadhi',
+  'tata1mg': 'Tata 1mg',
+  'indian-generic': 'Indian Generic',
+  'not-available': 'N/A'
+};
+
+// State
+var PER_PAGE = 25;
+var currentPage = 1;
+var filteredDrugs = drugs.slice();
+
+// Compute savings
+drugs.forEach(function(d) {
+  if (d.usRetail > 0 && d.indiaUSD > 0) {
+    d.savingsPercent = Math.round(((d.usRetail - d.indiaUSD) / d.usRetail) * 100);
+  } else {
+    d.savingsPercent = 0;
+  }
+});
+
+// Populate filters
+function populateFilters() {
+  var cats = {};
+  var sources = {};
+  drugs.forEach(function(d) {
+    cats[d.cat] = true;
+    sources[d.source] = true;
+  });
+  var catSel = document.getElementById('catFilter');
+  Object.keys(cats).sort().forEach(function(c) {
+    var opt = document.createElement('option');
+    opt.value = c; opt.textContent = c;
+    catSel.appendChild(opt);
+  });
+  var srcSel = document.getElementById('sourceFilter');
+  Object.keys(sources).sort().forEach(function(s) {
+    var opt = document.createElement('option');
+    opt.value = s; opt.textContent = sourceLabels[s] || s;
+    srcSel.appendChild(opt);
+  });
+}
+
+function applyFilters() {
+  var q = document.getElementById('searchBox').value.toLowerCase();
+  var cat = document.getElementById('catFilter').value;
+  var src = document.getElementById('sourceFilter').value;
+  var sort = document.getElementById('sortSelect').value;
+
+  filteredDrugs = drugs.filter(function(d) {
+    if (cat && d.cat !== cat) return false;
+    if (src && d.source !== src) return false;
+    if (q && d.name.toLowerCase().indexOf(q) === -1 && d.generic.toLowerCase().indexOf(q) === -1 && d.cat.toLowerCase().indexOf(q) === -1 && (d.usBrand || '').toLowerCase().indexOf(q) === -1) return false;
+    return true;
+  });
+
+  // Sort
+  filteredDrugs.sort(function(a, b) {
+    switch (sort) {
+      case 'savings-desc': return b.savingsPercent - a.savingsPercent;
+      case 'savings-asc': return a.savingsPercent - b.savingsPercent;
+      case 'name-asc': return a.name.localeCompare(b.name);
+      case 'name-desc': return b.name.localeCompare(a.name);
+      case 'us-desc': return b.usRetail - a.usRetail;
+      case 'india-asc': return a.indiaUSD - b.indiaUSD;
+      default: return b.savingsPercent - a.savingsPercent;
+    }
+  });
+
+  currentPage = 1;
+  renderTable();
+}
+
+function renderTable() {
+  var start = (currentPage - 1) * PER_PAGE;
+  var end = Math.min(start + PER_PAGE, filteredDrugs.length);
+  var pageData = filteredDrugs.slice(start, end);
+  var tbody = document.getElementById('tableBody');
+
+  var html = '';
+  pageData.forEach(function(d, i) {
+    var savingsColor = d.savingsPercent >= 90 ? 'savings-high' : (d.savingsPercent >= 50 ? 'savings-high' : 'savings-med');
+    var barColor = d.savingsPercent >= 80 ? 'var(--green-price)' : (d.savingsPercent >= 50 ? '#b45309' : '#9ca3af');
+    html += '<tr>' +
+      '<td>' + (start + i + 1) + '</td>' +
+      '<td><div class="drug-name">' + d.name + '</div><div class="generic-name">' + d.generic + (d.usBrand ? ' (US: ' + d.usBrand + ')' : '') + '</div></td>' +
+      '<td><span class="cat-badge">' + d.cat + '</span></td>' +
+      '<td class="price-india">\u20B9' + d.indiaINR.toLocaleString() + '<br><small style="color:var(--text-muted);font-weight:400;">~$' + d.indiaUSD.toFixed(2) + '</small><br><small style="color:var(--text-muted);font-weight:400;font-size:0.68rem;">' + d.pack + '</small></td>' +
+      '<td class="price-us">$' + d.usRetail.toLocaleString() + '</td>' +
+      '<td class="savings-cell ' + savingsColor + '">' + d.savingsPercent + '% <div class="savings-bar-wrap"><div class="savings-bar-fill" style="width:' + Math.min(d.savingsPercent, 100) + '%;background:' + barColor + ';"></div></div></td>' +
+      '<td><span class="source-badge ' + d.source + '">' + (sourceLabels[d.source] || d.source) + '</span></td>' +
+      '</tr>';
+  });
+  tbody.innerHTML = html;
+  renderPagination();
+}
+
+function renderPagination() {
+  var totalPages = Math.ceil(filteredDrugs.length / PER_PAGE);
+  var pag = document.getElementById('pagination');
+  if (totalPages <= 1) { pag.innerHTML = ''; return; }
+  var html = '<button type="button" class="page-btn" onclick="goPage(' + Math.max(1, currentPage - 1) + ')">&laquo; Prev</button>';
+  for (var p = 1; p <= totalPages; p++) {
+    html += '<button type="button" class="page-btn' + (p === currentPage ? ' active' : '') + '" onclick="goPage(' + p + ')">' + p + '</button>';
+  }
+  html += '<button type="button" class="page-btn" onclick="goPage(' + Math.min(totalPages, currentPage + 1) + ')">Next &raquo;</button>';
+  html += '<span class="page-info">Showing ' + ((currentPage-1)*PER_PAGE+1) + '-' + Math.min(currentPage*PER_PAGE, filteredDrugs.length) + ' of ' + filteredDrugs.length + '</span>';
+  pag.innerHTML = html;
+}
+
+function goPage(p) {
+  currentPage = p;
+  renderTable();
+  document.querySelector('.table-wrap').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function sortBy(col) {
+  var sel = document.getElementById('sortSelect');
+  switch (col) {
+    case 'name': sel.value = sel.value === 'name-asc' ? 'name-desc' : 'name-asc'; break;
+    case 'savings': sel.value = sel.value === 'savings-desc' ? 'savings-asc' : 'savings-desc'; break;
+    case 'us': sel.value = 'us-desc'; break;
+    case 'india': sel.value = 'india-asc'; break;
+    default: sel.value = 'savings-desc';
+  }
+  applyFilters();
+}
+
+// Stats
+function updateStats() {
+  document.getElementById('statCount').textContent = drugs.length;
+  var totalSavings = 0;
+  var maxSav = 0;
+  var count = 0;
+  drugs.forEach(function(d) {
+    if (d.savingsPercent > 0) {
+      totalSavings += d.savingsPercent;
+      count++;
+      if (d.savingsPercent > maxSav) maxSav = d.savingsPercent;
+    }
+  });
+  document.getElementById('statAvgSavings').textContent = Math.round(totalSavings / count) + '%';
+  document.getElementById('statMaxSavings').textContent = maxSav + '%';
+  var cats = {};
+  drugs.forEach(function(d) { cats[d.cat] = true; });
+  document.getElementById('statCategories').textContent = Object.keys(cats).length;
+}
+
+// Event listeners (iOS safe)
+document.getElementById('catFilter').addEventListener('change', function() { applyFilters(); });
+document.getElementById('sourceFilter').addEventListener('change', function() { applyFilters(); });
+document.getElementById('sortSelect').addEventListener('change', function() { applyFilters(); });
+
+// Init
+populateFilters();
+updateStats();
+applyFilters();
+</script>
+</body>
+</html>

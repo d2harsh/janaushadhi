@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>JanAushadhi — Affordable Medicine for Every Indian</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --cream: #F5F4EB;
+  --card-bg: #ECEADD;
+  --card-hover: #E3DFD3;
+  --text-dark: #1C1917;
+  --text-muted: #78716C;
+  --green-price: #2D6A4F;
+  --saffron: #FF9933;
+  --india-green: #138808;
+  --maroon: #5C1A1A;
+  --navy: #000080;
+  --border: #D6D3C4;
+  --white: #FFFFFF;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* iOS touch fixes */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: rgba(0,0,0,0.1);
+}
+
+/* Make all clickable elements properly tappable on iOS */
+button, a, [role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(0,0,0,0.1);
+}
+/* DO NOT set touch-action on <select> — it blocks iOS native picker */
+
+/* iOS select fix: ensure selects are tappable and visible */
+select {
+  font-size: 16px !important; /* prevents iOS auto-zoom on focus */
+  min-height: 44px; /* Apple minimum touch target */
+  position: relative;
+  z-index: 1;
+  -webkit-appearance: menulist !important; /* force native picker on iOS */
+  appearance: menulist !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  cursor: pointer;
+}
+
+/* ── Header ── */
+.top-ribbon {
+  height: 4px;
+  background: linear-gradient(90deg, var(--saffron) 33%, var(--white) 33%, var(--white) 66%, var(--india-green) 66%);
+}
+
+header {
+  padding: 20px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  text-decoration: none;
+  color: var(--text-dark);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+}
+.logo-jan {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+.logo-rx {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  border: 1px solid var(--text-dark);
+  padding: 1px 6px;
+  margin-left: 4px;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav-btn {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 8px 20px;
+  border: 1px solid var(--text-dark);
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-dark);
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.nav-btn:hover { background: var(--text-dark); color: var(--cream); }
+.nav-btn.dark { background: var(--text-dark); color: var(--cream); }
+.nav-btn.dark:hover { opacity: 0.85; }
+
+/* ── Hero ── */
+.hero {
+  padding: 80px 48px 72px;
+  text-align: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+}
+.hero h1 {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+  color: var(--text-dark);
+  margin-bottom: 28px;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--green-price);
+}
+.hero-sub {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 560px;
+  margin: 0 auto 40px;
+  line-height: 1.6;
+}
+
+/* Search Bar */
+.search-wrap {
+  display: flex;
+  max-width: 520px;
+  margin: 0 auto;
+  border-radius: 0;
+  overflow: hidden;
+}
+.search-wrap input {
+  flex: 1;
+  padding: 14px 20px;
+  font-size: 0.95rem;
+  border: none;
+  background: var(--text-dark);
+  color: var(--cream);
+  font-family: 'Inter', sans-serif;
+  outline: none;
+}
+.search-wrap input::placeholder { color: rgba(245,244,235,0.45); }
+.search-wrap button {
+  padding: 14px 28px;
+  background: var(--card-bg);
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text-dark);
+  transition: background 0.2s;
+}
+.search-wrap button:hover { background: var(--card-hover); }
+
+/* Floating pills (decorative) */
+.pill-float {
+  position: absolute;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  opacity: 0.7;
+}
+.pill-1 { background: #D4A89A; top: 60px; left: 18%; width: 22px; height: 26px; border-radius: 40%; transform: rotate(-20deg); }
+.pill-2 { background: #C9B8D9; top: 80px; left: 22%; width: 18px; height: 18px; border-radius: 4px; }
+.pill-3 { background: #8CBFA0; top: 55%; right: 14%; width: 20px; height: 20px; }
+.pill-4 { background: #E8C8A0; bottom: 30%; right: 20%; width: 16px; height: 20px; border-radius: 40%; transform: rotate(25deg); }
+
+/* ── Quick Compare Dropdown ── */
+.quick-compare {
+  padding: 0 48px 60px;
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 5;
+}
+.quick-compare-label {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.3rem;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+}
+.compare-dropdown-wrap {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  max-width: 500px;
+  margin: 0 auto 24px;
+  overflow: visible !important;
+}
+.compare-dropdown-wrap select {
+  flex: 1;
+  padding: 14px 20px;
+  font-size: 16px !important;
+  font-family: 'Inter', sans-serif;
+  border: 2px solid var(--text-dark);
+  background: var(--white);
+  color: var(--text-dark);
+  cursor: pointer;
+  border-radius: 8px;
+  outline: none;
+  min-height: 44px;
+}
+.compare-dropdown-wrap select:focus {
+  border-color: var(--green-price);
+}
+
+/* Compare Result Card */
+.compare-result {
+  display: none;
+  background: var(--card-bg);
+  padding: 32px;
+  max-width: 500px;
+  margin: 0 auto;
+  text-align: left;
+}
+.compare-result.show { display: block; }
+.compare-result-name {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.6rem;
+  margin-bottom: 4px;
+}
+.compare-result-generic {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+.compare-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.compare-price-row:last-child { border-bottom: none; }
+.compare-price-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.compare-price-val {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.3rem;
+}
+.compare-price-val.us { color: var(--maroon); }
+.compare-price-val.trump { color: var(--text-dark); }
+.compare-price-val.india { color: var(--green-price); }
+.compare-savings-badge {
+  display: inline-block;
+  background: #d1fae5;
+  color: #065f46;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  margin-top: 16px;
+}
+.compare-view-link {
+  display: inline-block;
+  margin-top: 12px;
+  margin-left: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 6px 18px;
+  border: 1px solid var(--text-dark);
+  color: var(--text-dark);
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.compare-view-link:hover {
+  background: var(--text-dark);
+  color: var(--cream);
+}
+
+/* ── Quote Section ── */
+.quote-section {
+  padding: 80px 48px;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+.quote-section h2 {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(1.6rem, 3.5vw, 3rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+}
+.quote-section h2 .muted {
+  color: var(--text-muted);
+}
+
+/* ── Bar Chart Comparison ── */
+.bar-section {
+  padding: 40px 48px 80px;
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 5;
+  border-top: 2px solid var(--text-dark);
+}
+.bar-label {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.bar-drug-name {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.3rem;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+}
+.bar-select-wrap {
+  margin-bottom: 28px;
+  max-width: 420px;
+  overflow: visible !important;
+}
+.bar-select-wrap select {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 16px !important;
+  font-family: 'Inter', sans-serif;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  color: var(--text-dark);
+  cursor: pointer;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s;
+  min-height: 44px;
+}
+.bar-select-wrap select:focus { border-color: var(--green-price); }
+.bar-chart {
+  display: flex;
+  gap: 24px;
+  align-items: flex-end;
+  margin-bottom: 12px;
+}
+.bar-col {
+  flex: 1;
+  text-align: center;
+}
+.bar-price {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(1.6rem, 4vw, 3.5rem);
+  font-weight: 400;
+  margin-bottom: 4px;
+}
+.bar-price .unit { font-size: 0.4em; color: var(--text-muted); }
+.bar-block {
+  width: 100%;
+  border-radius: 0;
+  transition: height 0.5s ease;
+}
+.bar-block.usa { background: var(--maroon); }
+.bar-block.trump { background: #57534E; }
+.bar-block.india { background: var(--india-green); }
+.bar-country {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.3rem;
+  margin-top: 12px;
+}
+.bar-country-sub {
+  font-size: 0.8rem;
+  font-family: 'Inter', sans-serif;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+.bar-country-sub.us-label { color: var(--maroon); }
+.bar-country-sub.trump-label { color: #57534E; }
+.bar-country-sub.india-label { color: var(--india-green); }
+
+/* ── CTA Banner ── */
+.cta-banner {
+  background: var(--card-bg);
+  border-radius: 0;
+  padding: 64px 48px;
+  margin: 0 48px 80px;
+  max-width: calc(100% - 96px);
+  margin-left: auto;
+  margin-right: auto;
+}
+.cta-banner h2 {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(1.6rem, 3vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--text-dark);
+  max-width: 800px;
+  margin: 0 auto 16px;
+  text-align: center;
+}
+.cta-banner p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ── Browse Section ── */
+.browse-section {
+  padding: 0 48px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.browse-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+.browse-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 400;
+  color: var(--text-dark);
+}
+.browse-sub {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+}
+
+/* Filter Row */
+.filter-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.filter-pill {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 7px 18px;
+  border: 1px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all 0.2s;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  -webkit-tap-highlight-color: rgba(0,0,0,0.08);
+}
+.filter-pill:hover, .filter-pill:active, .filter-pill.active {
+  background: var(--text-dark);
+  color: var(--cream);
+  border-color: var(--text-dark);
+}
+
+/* ── Drug Grid ── */
+.drug-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 80px;
+}
+
+.drug-card {
+  background: var(--card-bg);
+  text-decoration: none;
+  color: var(--text-dark);
+  display: flex;
+  flex-direction: column;
+  transition: background 0.2s;
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-tap-highlight-color: rgba(0,0,0,0.08);
+}
+.drug-card:hover, .drug-card:active { background: var(--card-hover); }
+
+.card-visual {
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.card-pill-icon {
+  font-size: 4rem;
+  opacity: 0.6;
+}
+.card-category-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 3px 10px;
+  background: rgba(255,255,255,0.5);
+  color: var(--text-muted);
+}
+
+.card-info {
+  padding: 20px 24px 24px;
+  text-align: center;
+}
+.card-drug-name {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  margin-bottom: 2px;
+  color: var(--text-dark);
+  text-decoration: none;
+}
+.card-drug-name:hover { text-decoration: underline; }
+.card-generic {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+/* Price Display */
+.card-prices {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+.price-india {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.5rem;
+  color: var(--green-price);
+  font-weight: 400;
+}
+.price-us {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+.card-savings {
+  font-size: 0.78rem;
+  color: var(--green-price);
+  font-weight: 600;
+}
+.card-trump-price {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(0,0,0,0.08);
+}
+.card-trump-price strong {
+  color: var(--maroon);
+  font-weight: 600;
+}
+.source-badge {
+  display: inline-block;
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 2px 8px;
+  margin-top: 8px;
+  border-radius: 0;
+}
+.source-badge.janaushadhi { background: #d1fae5; color: #065f46; }
+.source-badge.tata1mg { background: #dbeafe; color: #1e40af; }
+.source-badge.indian-generic { background: #fef3c7; color: #92400e; }
+.source-badge.not-available { background: #f3f4f6; color: #6b7280; }
+
+.view-details {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 7px 22px;
+  border: 1px solid var(--border);
+  color: var(--text-dark);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.drug-card:hover .view-details {
+  background: var(--text-dark);
+  color: var(--cream);
+  border-color: var(--text-dark);
+}
+
+/* ── Detail Page ── */
+.detail-page {
+  display: none;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 48px 80px;
+}
+.detail-page.show { display: block; }
+
+.detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  color: var(--text-muted);
+  text-decoration: none;
+  cursor: pointer;
+  padding: 24px 0;
+  transition: color 0.2s;
+  background: none;
+  border: none;
+  min-height: 44px;
+}
+.detail-back:hover, .detail-back:active { color: var(--text-dark); }
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  margin-top: 12px;
+}
+.detail-visual {
+  background: var(--card-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 380px;
+  position: relative;
+}
+.detail-icon {
+  font-size: 8rem;
+  opacity: 0.5;
+}
+.detail-source-tag {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+}
+.detail-right {}
+.detail-drug-name {
+  font-family: 'Instrument Serif', serif;
+  font-size: 2.4rem;
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+.detail-generic-name {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.detail-off-badge {
+  display: inline-block;
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.4rem;
+  color: var(--green-price);
+  margin-bottom: 28px;
+}
+
+.detail-savings-box {
+  background: var(--card-bg);
+  padding: 28px;
+  margin-bottom: 24px;
+}
+.detail-savings-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  color: var(--text-dark);
+}
+.detail-price-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.detail-price-line:last-child { border-bottom: none; }
+.detail-price-label {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+.detail-price-value {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.4rem;
+}
+.detail-price-value.us-retail { color: var(--maroon); }
+.detail-price-value.trump-price { color: var(--text-dark); }
+.detail-price-value.india-price { color: var(--green-price); }
+.detail-price-value.savings-val { color: var(--green-price); font-weight: 600; }
+
+.detail-info-section {
+  margin-top: 24px;
+}
+.detail-info-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+}
+.detail-info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  font-size: 0.88rem;
+}
+.detail-info-label { color: var(--text-muted); }
+.detail-info-val { font-weight: 500; }
+
+/* Visual bar in detail page */
+.detail-bar-compare {
+  margin-top: 32px;
+  padding: 28px;
+  background: var(--card-bg);
+}
+.detail-bar-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+}
+.detail-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.detail-bar-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  width: 80px;
+  text-align: right;
+  flex-shrink: 0;
+}
+.detail-bar-track {
+  flex: 1;
+  height: 32px;
+  position: relative;
+}
+.detail-bar-fill {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--white);
+  min-width: 60px;
+}
+.detail-bar-fill.us-bar { background: var(--maroon); }
+.detail-bar-fill.trump-bar { background: #57534E; }
+.detail-bar-fill.india-bar { background: var(--india-green); }
+
+/* ── How It Works ── */
+.how-section {
+  padding: 80px 48px;
+  max-width: 1000px;
+  margin: 0 auto;
+  border-top: 1px solid var(--border);
+}
+.how-section h2 {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 400;
+  margin-bottom: 48px;
+}
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+.how-step {}
+.how-num {
+  font-family: 'Instrument Serif', serif;
+  font-size: 2.5rem;
+  color: var(--border);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.how-step h4 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.how-step p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ── Stats Section ── */
+.stats-section {
+  padding: 64px 48px;
+  background: var(--text-dark);
+  color: var(--cream);
+}
+.stats-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+.stat-item { text-align: center; flex: 1; min-width: 140px; }
+.stat-num {
+  font-family: 'Instrument Serif', serif;
+  font-size: 2.8rem;
+  font-weight: 400;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  opacity: 0.5;
+}
+
+/* ── Disclaimer ── */
+.disclaimer-section {
+  padding: 48px 48px 32px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.disclaimer-section p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* ── Footer ── */
+footer {
+  padding: 32px 48px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+footer p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+footer a { color: var(--green-price); text-decoration: none; }
+.footer-tricolor {
+  height: 3px;
+  background: linear-gradient(90deg, var(--saffron) 33%, var(--white) 33%, var(--white) 66%, var(--india-green) 66%);
+  margin-top: 24px;
+}
+
+/* ── Page Views ── */
+.page-home { display: block; }
+.page-home.hidden { display: none; }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  header { padding: 16px 24px; }
+  .hero { padding: 56px 24px 48px; }
+  .drug-grid { grid-template-columns: repeat(2, 1fr); }
+  .how-grid { grid-template-columns: repeat(2, 1fr); }
+  .bar-section, .quote-section, .browse-section, .quick-compare { padding-left: 24px; padding-right: 24px; }
+  .cta-banner { margin: 0 24px 60px; padding: 48px 24px; }
+  .detail-layout { grid-template-columns: 1fr; gap: 32px; }
+  .detail-page { padding: 0 24px 60px; }
+  .disclaimer-section { padding: 32px 24px 24px; }
+  footer { padding: 24px; }
+}
+@media (max-width: 600px) {
+  /* Header: compact on mobile */
+  header { padding: 12px 16px; gap: 8px; }
+  .logo-jan { font-size: 0.95rem; }
+  .logo-rx { font-size: 1rem; padding: 0 4px; }
+  .header-nav { gap: 6px; }
+  .nav-btn { font-size: 0.75rem; padding: 6px 12px; }
+
+  /* Hero: tighter on mobile */
+  .hero { padding: 40px 16px 36px; }
+  .hero h1 { font-size: 2rem; letter-spacing: -0.8px; margin-bottom: 16px; }
+  .hero-sub { font-size: 0.9rem; margin-bottom: 28px; }
+  .search-wrap { flex-direction: column; }
+  .search-wrap input { padding: 14px 16px; font-size: 16px; /* prevents iOS zoom */ }
+  .search-wrap button { padding: 12px 20px; }
+  .pill-float { display: none; }
+
+  /* Quick Compare */
+  .quick-compare { padding: 0 16px 40px; }
+  .quick-compare-label { font-size: 1.1rem; }
+  .compare-dropdown-wrap select { padding: 12px 40px 12px 14px; font-size: 16px; }
+  .compare-result { padding: 20px 16px; }
+  .compare-result-name { font-size: 1.3rem; }
+  .compare-price-val { font-size: 1.1rem; }
+  .compare-price-label { font-size: 0.78rem; }
+
+  /* Quote */
+  .quote-section { padding: 48px 16px; }
+
+  /* Bar Chart: vertical stack on mobile */
+  .bar-section { padding: 32px 16px 56px; }
+  .bar-select-wrap { max-width: 100%; }
+  .bar-select-wrap select { font-size: 16px; }
+  .bar-chart { flex-direction: column; gap: 20px; align-items: stretch; }
+  .bar-col { display: flex; align-items: center; gap: 12px; }
+  .bar-price { font-size: 1.4rem; min-width: 90px; text-align: right; margin-bottom: 0; }
+  .bar-block { height: 36px !important; flex: none; min-width: 3%; transition: width 0.4s ease; }
+  .bar-country { font-size: 1rem; margin-top: 0; min-width: 50px; }
+  .bar-country-sub { display: none; }
+
+  /* CTA */
+  .cta-banner { margin: 0 16px 48px; padding: 36px 16px; }
+
+  /* Browse */
+  .browse-section { padding: 0 16px 24px; }
+  .browse-title { font-size: 1.5rem; }
+  .browse-sub { font-size: 0.82rem; margin-bottom: 20px; }
+
+  /* Filter pills: horizontal scroll on mobile */
+  .filter-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+  }
+  .filter-row::-webkit-scrollbar { display: none; }
+  .filter-pill { white-space: nowrap; flex-shrink: 0; padding: 8px 14px; font-size: 0.75rem; min-height: 36px; }
+
+  /* Drug Grid: single column, smaller cards */
+  .drug-grid { grid-template-columns: 1fr; gap: 14px; margin-bottom: 48px; }
+  .card-visual { height: 140px; }
+  .card-pill-icon { font-size: 3rem; }
+  .card-info { padding: 16px 16px 20px; }
+  .card-drug-name { font-size: 1.1rem; }
+  .card-generic { font-size: 0.7rem; margin-bottom: 8px; }
+  .card-prices { gap: 10px; margin-bottom: 6px; }
+  .price-india { font-size: 1.3rem; }
+  .price-us { font-size: 0.78rem; }
+  .card-savings { font-size: 0.72rem; }
+  .card-trump-price { font-size: 0.68rem; }
+  .view-details { padding: 8px 18px; font-size: 0.78rem; min-height: 40px; display: inline-flex; align-items: center; }
+
+  /* How It Works */
+  .how-section { padding: 48px 16px; }
+  .how-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .how-num { font-size: 2rem; }
+  .how-step h4 { font-size: 0.85rem; }
+  .how-step p { font-size: 0.78rem; }
+
+  /* Stats */
+  .stats-section { padding: 40px 16px; }
+  .stats-inner { flex-direction: row; flex-wrap: wrap; gap: 16px; justify-content: center; }
+  .stat-item { min-width: 100px; flex: 0 0 40%; }
+  .stat-num { font-size: 2rem; }
+  .stat-label { font-size: 0.65rem; letter-spacing: 1px; }
+
+  /* Detail Page Mobile */
+  .detail-page { padding: 0 16px 48px; }
+  .detail-back { padding: 16px 0; font-size: 0.8rem; }
+  .detail-layout { grid-template-columns: 1fr; gap: 20px; }
+  .detail-visual { min-height: 220px; }
+  .detail-icon { font-size: 5rem; }
+  .detail-drug-name { font-size: 1.6rem; }
+  .detail-generic-name { font-size: 0.82rem; }
+  .detail-off-badge { font-size: 1.1rem; margin-bottom: 20px; }
+  .detail-savings-box { padding: 20px 16px; }
+  .detail-savings-title { font-size: 1rem; margin-bottom: 14px; }
+  .detail-price-line { padding: 8px 0; }
+  .detail-price-label { font-size: 0.78rem; }
+  .detail-price-value { font-size: 1.1rem; }
+  .detail-info-row { font-size: 0.8rem; padding: 6px 0; flex-wrap: wrap; gap: 4px; }
+  .detail-info-val { text-align: right; word-break: break-word; }
+  .detail-bar-compare { padding: 20px 16px; margin-top: 24px; }
+  .detail-bar-label { width: 60px; font-size: 0.7rem; }
+  .detail-bar-fill { font-size: 0.68rem; padding-right: 6px; }
+
+  /* Disclaimer & Footer */
+  .disclaimer-section { padding: 28px 16px 20px; }
+  .disclaimer-section p { font-size: 0.7rem; }
+  footer { padding: 20px 16px; }
+  footer p { font-size: 0.7rem; }
+}
+/* Extra small phones */
+@media (max-width: 380px) {
+  .hero h1 { font-size: 1.7rem; }
+  .stat-item { flex: 0 0 45%; }
+  .compare-result-name { font-size: 1.1rem; }
+  .detail-drug-name { font-size: 1.4rem; }
+  .how-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Tricolor Ribbon -->
+<div class="top-ribbon"></div>
+
+<!-- Header -->
+<header>
+  <button type="button" class="logo" onclick="goHome()">
+    <span class="logo-jan">Jan Aushadhi</span>
+    <span class="logo-rx">Rx</span>
+  </button>
+  <div class="header-nav">
+    <button type="button" class="nav-btn" onclick="goHome()">Browse Medicines</button>
+    <a href="#how" class="nav-btn dark">&#x1F50D;</a>
+  </div>
+</header>
+
+<!-- ═══════ HOME PAGE ═══════ -->
+<div id="homePage" class="page-home">
+
+<!-- Hero -->
+<div class="hero">
+  <div class="pill-float pill-1"></div>
+  <div class="pill-float pill-2"></div>
+  <div class="pill-float pill-3"></div>
+  <div class="pill-float pill-4"></div>
+  <h1>India already has the world's <em>lowest</em> prices on prescription drugs.</h1>
+  <p class="hero-sub">Jan Aushadhi delivers quality generic medicines at prices Americans can only dream of — see how India's government scheme compares to TrumpRx and US retail prices.</p>
+  <div class="search-wrap">
+    <input type="text" id="searchInput" placeholder="Search medicines..." oninput="filterDrugs()"/>
+    <button onclick="filterDrugs()">Browse</button>
+  </div>
+</div>
+
+<!-- Quick Compare Dropdown -->
+<div class="quick-compare">
+  <div class="quick-compare-label">Quick Price Compare</div>
+  <div class="compare-dropdown-wrap">
+    <select id="compareSelect">
+      <option value="">— Select a medicine to compare —</option>
+    </select>
+  </div>
+  <div class="compare-result" id="compareResult"></div>
+</div>
+
+<!-- Quote -->
+<div class="quote-section">
+  <h2>Americans pay up to <span class="muted">1000% more</span> for the same medicines. India's Jan Aushadhi scheme proves affordable healthcare <em style="font-family:'Instrument Serif',serif;font-style:italic;color:var(--green-price);">is possible.</em></h2>
+</div>
+
+<!-- Bar Chart Comparison -->
+<div class="bar-section">
+  <div class="bar-label">Cost comparison:</div>
+  <div class="bar-drug-name" id="barDrugName">Select a medicine to compare prices</div>
+  <div class="bar-select-wrap">
+    <select id="barChartSelect">
+      <option value="">— Choose a medicine —</option>
+    </select>
+  </div>
+  <div class="bar-chart" id="barChartContainer">
+    <div class="bar-col">
+      <div class="bar-price" id="barPriceUS" style="color:var(--maroon);">$447</div>
+      <div class="bar-block usa" id="barBlockUS" style="height:280px;"></div>
+      <div class="bar-country">USA</div>
+      <div class="bar-country-sub us-label">Retail price</div>
+    </div>
+    <div class="bar-col">
+      <div class="bar-price" id="barPriceTrump" style="color:var(--text-dark);">$200</div>
+      <div class="bar-block trump" id="barBlockTrump" style="height:125px;"></div>
+      <div class="bar-country">TrumpRx</div>
+      <div class="bar-country-sub trump-label">Discounted</div>
+    </div>
+    <div class="bar-col">
+      <div class="bar-price" id="barPriceIndia" style="color:var(--india-green);">$0.54</div>
+      <div class="bar-block india" id="barBlockIndia" style="height:4px;"></div>
+      <div class="bar-country">India</div>
+      <div class="bar-country-sub india-label" id="barIndiaSource">Jan Aushadhi</div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA Banner -->
+<div class="cta-banner">
+  <h2>India's Jan Aushadhi scheme has saved citizens over ₹30,000 crore — and counting.</h2>
+  <p>With 17,610 Kendras across the country and over 2,110 medicines, affordable healthcare is within every Indian's reach.</p>
+  <div style="display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap;">
+    <a href="janaushadhi-full-comparison.html" style="font-family:'Inter',sans-serif;font-size:0.85rem;font-weight:500;padding:10px 24px;border:1px solid var(--white);color:var(--white);text-decoration:none;transition:all 0.2s;">200+ Drugs Database →</a>
+    <a href="india-vs-world.html" style="font-family:'Inter',sans-serif;font-size:0.85rem;font-weight:500;padding:10px 24px;border:1px solid var(--white);background:var(--white);color:var(--text-dark);text-decoration:none;transition:all 0.2s;">🌍 India vs World →</a>
+  </div>
+</div>
+
+<!-- Browse Section -->
+<div class="browse-section" id="browse">
+  <div class="browse-header">
+    <div class="browse-title">Compare medicines at the lowest prices.</div>
+  </div>
+  <div class="browse-sub">TrumpRx prices vs Indian prices from Jan Aushadhi, Tata 1mg &amp; generic pharmacies — see the difference for yourself.</div>
+
+  <div class="filter-row" id="filterRow">
+    <button class="filter-pill active" type="button" onclick="setFilter('all',this)">All</button>
+    <button class="filter-pill" type="button" onclick="setFilter('diabetes',this)">Diabetes</button>
+    <button class="filter-pill" type="button" onclick="setFilter('heart',this)">Heart & BP</button>
+    <button class="filter-pill" type="button" onclick="setFilter('hormone',this)">Hormones</button>
+    <button class="filter-pill" type="button" onclick="setFilter('infection',this)">Anti-Infective</button>
+    <button class="filter-pill" type="button" onclick="setFilter('gastro',this)">Gastro</button>
+    <button class="filter-pill" type="button" onclick="setFilter('respiratory',this)">Respiratory</button>
+    <button class="filter-pill" type="button" onclick="setFilter('pain',this)">Pain & Neuro</button>
+    <button class="filter-pill" type="button" onclick="setFilter('autoimmune',this)">Autoimmune</button>
+    <button class="filter-pill" type="button" onclick="setFilter('fertility',this)">Fertility</button>
+    <button class="filter-pill" type="button" onclick="setFilter('smoking',this)">Smoking</button>
+  </div>
+
+  <div class="drug-grid" id="drugGrid"></div>
+</div>
+
+<!-- How It Works -->
+<div class="how-section" id="how">
+  <h2>How Jan Aushadhi works.</h2>
+  <div class="how-grid">
+    <div class="how-step">
+      <div class="how-num">01</div>
+      <h4>Find a Kendra</h4>
+      <p>Use the Janaushadhi Sugam app or visit janaushadhi.gov.in to locate the nearest outlet.</p>
+    </div>
+    <div class="how-step">
+      <div class="how-num">02</div>
+      <h4>Bring Prescription</h4>
+      <p>Carry a valid prescription with the generic name of your medicine from any registered doctor.</p>
+    </div>
+    <div class="how-step">
+      <div class="how-num">03</div>
+      <h4>Buy Generic</h4>
+      <p>Purchase quality-tested generic medicines at up to 90% less than branded alternatives.</p>
+    </div>
+    <div class="how-step">
+      <div class="how-num">04</div>
+      <h4>Save & Share</h4>
+      <p>Tell others. Every rupee saved on medicine is a rupee spent on better living.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Stats -->
+<div class="stats-section">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num">2,110+</div>
+      <div class="stat-label">Medicines</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">17,610</div>
+      <div class="stat-label">Kendras</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">50–90%</div>
+      <div class="stat-label">Cheaper</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">₹30,000 Cr</div>
+      <div class="stat-label">Saved</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end homePage -->
+
+<!-- ═══════ DETAIL PAGE ═══════ -->
+<div class="detail-page" id="detailPage">
+  <button class="detail-back" onclick="goHome()" type="button">← Back to all medicines</button>
+  <div id="detailContent"></div>
+</div>
+
+<!-- Disclaimer -->
+<div class="disclaimer-section">
+  <p><strong>Disclaimer:</strong> Prices are approximate and based on publicly available data from TrumpRx.gov (captured Feb 2026), Tata 1mg, official Janaushadhi price lists, and Indian generic pharmacy sources. US retail prices reflect cash prices without insurance. Indian prices reflect Jan Aushadhi MRP, Tata 1mg listed prices, or equivalent Indian generic pricing. Each card is labelled with its Indian source. Actual prices may vary by location, pharmacy, and dosage. This is for informational comparison only and does not constitute medical advice.</p>
+</div>
+
+<!-- Footer -->
+<footer>
+  <p>Data sourced from <a href="https://trumprx.gov" target="_blank">TrumpRx.gov</a>, <a href="https://janaushadhi.gov.in" target="_blank">janaushadhi.gov.in</a>, <a href="https://www.1mg.com" target="_blank">Tata 1mg</a>, <a href="https://www.goodrx.com" target="_blank">GoodRx</a></p>
+  <p style="margin-top:8px;opacity:0.5;">Pradhan Mantri Bhartiya Janaushadhi Pariyojana &bull; Government of India</p>
+  <div class="footer-tricolor"></div>
+</footer>
+
+<script>
+const drugs = [
+  // ── Diabetes & Weight Loss (7) ──
+  { name:"Ozempic\u00AE Pen", generic:"Semaglutide", cat:"diabetes", icon:"\uD83D\uDC89",
+    usRetail:1027.51, trumpRx:199.00, trumpOff:"66\u201381%",
+    indiaPrice:"\u20B98,800", indiaUSD:105.60, indiaPer:"per month (Novo Nordisk)",
+    indiaBrand:"Ozempic via Tata 1mg", source:"tata1mg",
+    savings:"89.7%",
+    desc:"Semaglutide injection used for type 2 diabetes and weight management. GLP-1 receptor agonist that helps control blood sugar levels and promotes weight loss.",
+    form:"Injection Pen", strength:"0.5mg/1mg/2mg", dosing:"Once weekly" },
+
+  { name:"Wegovy\u00AE Pill", generic:"Semaglutide (oral)", cat:"diabetes", icon:"\uD83D\uDC8A",
+    usRetail:1349.02, trumpRx:149.00, trumpOff:"89%",
+    indiaPrice:"\u20B910,850", indiaUSD:130.20, indiaPer:"per month (0.25mg dose)",
+    indiaBrand:"Wegovy via licensed pharmacy", source:"tata1mg",
+    savings:"90.4%",
+    desc:"Oral semaglutide for chronic weight management in adults with obesity or overweight conditions with at least one weight-related comorbidity.",
+    form:"Tablet", strength:"Various", dosing:"Once daily" },
+
+  { name:"Wegovy\u00AE Pen", generic:"Semaglutide (injectable)", cat:"diabetes", icon:"\uD83D\uDC89",
+    usRetail:1349.02, trumpRx:199.00, trumpOff:"74\u201385%",
+    indiaPrice:"\u20B910,850", indiaUSD:130.20, indiaPer:"per month (starter dose)",
+    indiaBrand:"Wegovy via licensed pharmacy", source:"tata1mg",
+    savings:"90.4%",
+    desc:"Injectable semaglutide for chronic weight management. FDA-approved for long-term weight management alongside diet and exercise.",
+    form:"Injection Pen", strength:"0.25mg\u20132.4mg", dosing:"Once weekly" },
+
+  { name:"Zepbound\u00AE", generic:"Tirzepatide", cat:"diabetes", icon:"\uD83E\uDDEA",
+    usRetail:1087.00, trumpRx:299.00, trumpOff:"72%",
+    indiaPrice:"\u20B913,125", indiaUSD:157.50, indiaPer:"per month (Mounjaro 2.5mg)",
+    indiaBrand:"Mounjaro via Tata 1mg", source:"tata1mg",
+    savings:"85.5%",
+    desc:"Tirzepatide is a dual GIP/GLP-1 receptor agonist for type 2 diabetes and weight management. Marketed as Mounjaro in India by Eli Lilly.",
+    form:"Injection Pen", strength:"2.5mg\u201315mg", dosing:"Once weekly" },
+
+  { name:"Xigduo\u00AE XR", generic:"Dapagliflozin + Metformin", cat:"diabetes", icon:"\uD83D\uDC8A",
+    usRetail:599.72, trumpRx:181.59, trumpOff:"70%",
+    indiaPrice:"\u20B9389", indiaUSD:4.67, indiaPer:"14 tablets (Forxiga combo)",
+    indiaBrand:"Forxiga + Metformin via Tata 1mg", source:"tata1mg",
+    savings:"99.2%",
+    desc:"Combination of dapagliflozin (SGLT2 inhibitor) and metformin for type 2 diabetes. Helps control blood sugar through dual mechanism of action.",
+    form:"Tablet", strength:"5mg/500mg\u201310mg/1000mg", dosing:"Once daily" },
+
+  { name:"Farxiga\u00AE", generic:"Dapagliflozin 10mg", cat:"diabetes", icon:"\uD83D\uDC8A",
+    usRetail:377.82, trumpRx:181.59, trumpOff:"52%",
+    indiaPrice:"\u20B9389", indiaUSD:4.67, indiaPer:"14 tablets (Forxiga)",
+    indiaBrand:"Forxiga via Tata 1mg", source:"tata1mg",
+    savings:"98.8%",
+    desc:"Dapagliflozin is an SGLT2 inhibitor used for type 2 diabetes, heart failure, and chronic kidney disease. Marketed as Forxiga in India.",
+    form:"Tablet", strength:"5mg / 10mg", dosing:"Once daily" },
+
+  { name:"Insulin Lispro", generic:"Insulin Lispro", cat:"diabetes", icon:"\uD83E\uDDEA",
+    usRetail:274.00, trumpRx:25.00, trumpOff:"91%",
+    indiaPrice:"\u20B9819", indiaUSD:9.83, indiaPer:"3ml cartridge (Humalog)",
+    indiaBrand:"Humalog via Tata 1mg", source:"tata1mg",
+    savings:"96.4%",
+    desc:"Rapid-acting insulin analog used to improve blood sugar control in adults and children with diabetes mellitus.",
+    form:"Injection Cartridge", strength:"100 IU/ml", dosing:"Before meals" },
+
+  // ── Gastro (2) ──
+  { name:"Protonix\u00AE", generic:"Pantoprazole 40mg", cat:"gastro", icon:"\uD83D\uDC8A",
+    usRetail:447.28, trumpRx:200.10, trumpOff:"55%",
+    indiaPrice:"\u20B945", indiaUSD:0.54, indiaPer:"strip of 15 (Pantop)",
+    indiaBrand:"Pantop 40 via Tata 1mg", source:"janaushadhi",
+    savings:"99.9%",
+    desc:"Proton pump inhibitor (PPI) used to treat gastroesophageal reflux disease (GERD), erosive esophagitis, and Zollinger-Ellison syndrome.",
+    form:"Tablet", strength:"40mg", dosing:"Once daily" },
+
+  { name:"Omeprazole", generic:"Omeprazole 20mg", cat:"gastro", icon:"\uD83D\uDC8A",
+    usRetail:32.00, trumpRx:16.00, trumpOff:"50%",
+    indiaPrice:"\u20B918", indiaUSD:0.22, indiaPer:"strip of 15 (Omez)",
+    indiaBrand:"Omez via Jan Aushadhi", source:"janaushadhi",
+    savings:"99.3%",
+    desc:"Proton pump inhibitor for acid reflux, gastric ulcers, and H. pylori infection treatment. One of the most widely used PPIs globally.",
+    form:"Capsule", strength:"20mg", dosing:"Once daily" },
+
+  // ── Heart & BP (4) ──
+  { name:"Tikosyn\u00AE", generic:"Dofetilide", cat:"heart", icon:"\uD83D\uDC8A",
+    usRetail:672.00, trumpRx:336.00, trumpOff:"50%",
+    indiaPrice:"\u20B9120", indiaUSD:1.44, indiaPer:"strip of 10 (generic)",
+    indiaBrand:"Indian generic", source:"indian-generic",
+    savings:"99.8%",
+    desc:"Class III antiarrhythmic agent used to maintain normal heart rhythm in people with atrial fibrillation/flutter.",
+    form:"Capsule", strength:"125mcg\u2013500mcg", dosing:"Twice daily" },
+
+  { name:"Lopid\u00AE", generic:"Gemfibrozil 300mg", cat:"heart", icon:"\uD83D\uDC8A",
+    usRetail:79.20, trumpRx:39.60, trumpOff:"50%",
+    indiaPrice:"\u20B9265", indiaUSD:3.18, indiaPer:"10 capsules (Lopid/Lipizyl)",
+    indiaBrand:"Lipizyl via Tata 1mg", source:"tata1mg",
+    savings:"96.0%",
+    desc:"Fibrate medication used to lower triglyceride levels and raise HDL cholesterol. Reduces risk of coronary heart disease.",
+    form:"Capsule", strength:"300mg", dosing:"Twice daily" },
+
+  { name:"Atorvastatin", generic:"Atorvastatin 10mg", cat:"heart", icon:"\uD83D\uDC8A",
+    usRetail:98.00, trumpRx:49.00, trumpOff:"50%",
+    indiaPrice:"\u20B930", indiaUSD:0.36, indiaPer:"strip of 10 (Atorva)",
+    indiaBrand:"Atorva via Jan Aushadhi", source:"janaushadhi",
+    savings:"99.6%",
+    desc:"HMG-CoA reductase inhibitor (statin) for lowering cholesterol and reducing cardiovascular risk. Most prescribed statin worldwide.",
+    form:"Tablet", strength:"10mg / 20mg / 40mg", dosing:"Once daily" },
+
+  { name:"Amlodipine", generic:"Amlodipine 5mg", cat:"heart", icon:"\uD83D\uDC8A",
+    usRetail:45.00, trumpRx:22.50, trumpOff:"50%",
+    indiaPrice:"\u20B912", indiaUSD:0.14, indiaPer:"strip of 10 (Amlokind)",
+    indiaBrand:"Amlokind via Jan Aushadhi", source:"janaushadhi",
+    savings:"99.7%",
+    desc:"Calcium channel blocker used to treat high blood pressure and coronary artery disease. One of the most prescribed antihypertensives.",
+    form:"Tablet", strength:"2.5mg / 5mg / 10mg", dosing:"Once daily" },
+
+  // ── Hormones (5) ──
+  { name:"Premarin\u00AE", generic:"Conjugated Estrogens", cat:"hormone", icon:"\uD83D\uDC8A",
+    usRetail:217.86, trumpRx:99.00, trumpOff:"55%",
+    indiaPrice:"\u20B9195", indiaUSD:2.34, indiaPer:"28 tablets (Premarin)",
+    indiaBrand:"Premarin via Tata 1mg", source:"tata1mg",
+    savings:"98.9%",
+    desc:"Conjugated estrogen therapy for menopausal symptoms including hot flashes, vaginal dryness, and osteoporosis prevention.",
+    form:"Tablet", strength:"0.3mg\u20131.25mg", dosing:"Once daily" },
+
+  { name:"Prempro\u00AE", generic:"Estrogens + Medroxyprogesterone", cat:"hormone", icon:"\uD83D\uDC8A",
+    usRetail:254.30, trumpRx:98.84, trumpOff:"61%",
+    indiaPrice:"\u20B9210", indiaUSD:2.52, indiaPer:"28 tablets",
+    indiaBrand:"Indian generic", source:"indian-generic",
+    savings:"99.0%",
+    desc:"Combined estrogen-progestin hormone replacement therapy for menopausal symptoms in women with an intact uterus.",
+    form:"Tablet", strength:"0.3mg/1.5mg\u20130.625mg/5mg", dosing:"Once daily" },
+
+  { name:"Levoxyl\u00AE", generic:"Levothyroxine", cat:"hormone", icon:"\uD83D\uDC8A",
+    usRetail:72.00, trumpRx:36.00, trumpOff:"50%",
+    indiaPrice:"\u20B9113", indiaUSD:1.36, indiaPer:"100 tablets (Thyronorm)",
+    indiaBrand:"Thyronorm via Tata 1mg", source:"tata1mg",
+    savings:"98.1%",
+    desc:"Synthetic thyroid hormone replacement for hypothyroidism. One of the most prescribed medications globally for thyroid disorders.",
+    form:"Tablet", strength:"25mcg\u2013300mcg", dosing:"Once daily" },
+
+  { name:"Cortef\u00AE", generic:"Hydrocortisone 10mg", cat:"hormone", icon:"\uD83D\uDC8A",
+    usRetail:91.80, trumpRx:45.90, trumpOff:"50%",
+    indiaPrice:"\u20B950", indiaUSD:0.60, indiaPer:"strip of 10 (Hisone)",
+    indiaBrand:"Hisone via Tata 1mg", source:"tata1mg",
+    savings:"99.3%",
+    desc:"Corticosteroid used for adrenal insufficiency, inflammatory conditions, and allergic disorders. Essential hormone replacement therapy.",
+    form:"Tablet", strength:"5mg / 10mg / 20mg", dosing:"2\u20133 times daily" },
+
+  { name:"Medrol\u00AE", generic:"Methylprednisolone 4mg", cat:"hormone", icon:"\uD83D\uDC8A",
+    usRetail:6.30, trumpRx:3.15, trumpOff:"50%",
+    indiaPrice:"\u20B935", indiaUSD:0.42, indiaPer:"strip of 10 (Medrol)",
+    indiaBrand:"Medrol via Tata 1mg", source:"tata1mg",
+    savings:"93.3%",
+    desc:"Corticosteroid used for a wide range of inflammatory and autoimmune conditions. Available in dose packs for tapering schedules.",
+    form:"Tablet", strength:"4mg / 8mg / 16mg", dosing:"As prescribed" },
+
+  // ── Infection / Antibiotic (5) ──
+  { name:"Diflucan\u00AE", generic:"Fluconazole 150mg", cat:"infection", icon:"\uD83D\uDC8A",
+    usRetail:28.12, trumpRx:14.06, trumpOff:"50%",
+    indiaPrice:"\u20B99", indiaUSD:0.11, indiaPer:"per tablet (Fluka/Forcan)",
+    indiaBrand:"Forcan via Tata 1mg", source:"janaushadhi",
+    savings:"99.6%",
+    desc:"Antifungal medication for treating candidiasis (yeast infections), cryptococcal meningitis, and other fungal infections.",
+    form:"Tablet", strength:"50mg / 150mg / 200mg", dosing:"Once daily or single dose" },
+
+  { name:"Zyvox\u00AE", generic:"Linezolid 600mg", cat:"infection", icon:"\uD83D\uDC8A",
+    usRetail:245.48, trumpRx:122.74, trumpOff:"50%",
+    indiaPrice:"\u20B9232", indiaUSD:2.78, indiaPer:"strip of 10 (Lizolid)",
+    indiaBrand:"Lizolid via Tata 1mg", source:"tata1mg",
+    savings:"98.9%",
+    desc:"Oxazolidinone antibiotic for resistant gram-positive infections including MRSA and VRE. Reserved for serious infections.",
+    form:"Tablet", strength:"600mg", dosing:"Twice daily" },
+
+  { name:"Cleocin\u00AE", generic:"Clindamycin 300mg", cat:"infection", icon:"\uD83D\uDC8A",
+    usRetail:73.12, trumpRx:36.56, trumpOff:"50%",
+    indiaPrice:"\u20B9108", indiaUSD:1.30, indiaPer:"strip of 10 (Clindatime)",
+    indiaBrand:"Clindatime via Tata 1mg", source:"tata1mg",
+    savings:"98.2%",
+    desc:"Lincosamide antibiotic for serious infections caused by anaerobic bacteria and gram-positive cocci. Also used for acne treatment.",
+    form:"Capsule", strength:"150mg / 300mg", dosing:"3\u20134 times daily" },
+
+  { name:"Vfend\u00AE", generic:"Voriconazole 200mg", cat:"infection", icon:"\uD83D\uDC8A",
+    usRetail:613.96, trumpRx:306.98, trumpOff:"50%",
+    indiaPrice:"\u20B9350", indiaUSD:4.20, indiaPer:"strip of 4 (Vonaz)",
+    indiaBrand:"Vonaz via Tata 1mg", source:"tata1mg",
+    savings:"99.3%",
+    desc:"Triazole antifungal for invasive aspergillosis and serious fungal infections in immunocompromised patients.",
+    form:"Tablet", strength:"50mg / 200mg", dosing:"Twice daily" },
+
+  { name:"Viracept\u00AE", generic:"Nelfinavir (HIV)", cat:"infection", icon:"\uD83D\uDC8A",
+    usRetail:1214.40, trumpRx:607.20, trumpOff:"50%",
+    indiaPrice:"\u20B9300", indiaUSD:3.60, indiaPer:"per month (generic ARV)",
+    indiaBrand:"Indian generic ARV", source:"indian-generic",
+    savings:"99.7%",
+    desc:"HIV protease inhibitor used as part of antiretroviral therapy. India is the world's largest supplier of generic HIV/AIDS medications.",
+    form:"Tablet", strength:"250mg / 625mg", dosing:"Twice daily" },
+
+  // ── Respiratory (2) ──
+  { name:"Bevespi\u00AE", generic:"Glycopyrrolate + Formoterol", cat:"respiratory", icon:"\uD83C\uDF2C\uFE0F",
+    usRetail:458.05, trumpRx:51.00, trumpOff:"89%",
+    indiaPrice:"\u20B9180", indiaUSD:2.16, indiaPer:"per inhaler (generic combo)",
+    indiaBrand:"Indian generic inhaler", source:"indian-generic",
+    savings:"99.5%",
+    desc:"Combination LAMA/LABA inhaler for maintenance treatment of COPD. Provides dual bronchodilation for improved airflow.",
+    form:"Inhaler (MDI)", strength:"9mcg/4.8mcg", dosing:"Twice daily" },
+
+  { name:"Airsupra\u00AE", generic:"Albuterol + Budesonide", cat:"respiratory", icon:"\uD83C\uDF2C\uFE0F",
+    usRetail:503.93, trumpRx:201.00, trumpOff:"60%",
+    indiaPrice:"\u20B9150", indiaUSD:1.80, indiaPer:"per inhaler (Budecort combo)",
+    indiaBrand:"Budecort combo via Tata 1mg", source:"tata1mg",
+    savings:"99.6%",
+    desc:"First FDA-approved rescue inhaler combining a bronchodilator with an anti-inflammatory corticosteroid for asthma treatment.",
+    form:"Inhaler (MDI)", strength:"180mcg/160mcg", dosing:"As needed" },
+
+  // ── Pain & Neuro (4) ──
+  { name:"Pristiq\u00AE", generic:"Desvenlafaxine 50mg", cat:"pain", icon:"\uD83D\uDC8A",
+    usRetail:435.00, trumpRx:200.10, trumpOff:"54%",
+    indiaPrice:"\u20B9444", indiaUSD:5.33, indiaPer:"strip of 10 (Prestiq)",
+    indiaBrand:"Prestiq via Tata 1mg", source:"tata1mg",
+    savings:"98.8%",
+    desc:"SNRI antidepressant used for major depressive disorder. Active metabolite of venlafaxine with improved side-effect profile.",
+    form:"Extended-release Tablet", strength:"50mg / 100mg", dosing:"Once daily" },
+
+  { name:"Chantix\u00AE", generic:"Varenicline 1mg", cat:"smoking", icon:"\uD83D\uDC8A",
+    usRetail:189.74, trumpRx:94.87, trumpOff:"50%",
+    indiaPrice:"\u20B9597", indiaUSD:7.16, indiaPer:"28 tablets (Nocrav generic)",
+    indiaBrand:"Nocrav via Tata 1mg", source:"tata1mg",
+    savings:"96.2%",
+    desc:"Smoking cessation aid that works by blocking nicotine receptors in the brain, reducing cravings and withdrawal symptoms.",
+    form:"Tablet", strength:"0.5mg / 1mg", dosing:"Twice daily" },
+
+  { name:"Zarontin\u00AE", generic:"Ethosuximide 250mg", cat:"pain", icon:"\uD83D\uDC8A",
+    usRetail:143.46, trumpRx:71.73, trumpOff:"50%",
+    indiaPrice:"\u20B980", indiaUSD:0.96, indiaPer:"per bottle (generic)",
+    indiaBrand:"Indian generic", source:"indian-generic",
+    savings:"99.3%",
+    desc:"Anti-epileptic drug specifically used for absence seizures (petit mal). First-line treatment for childhood absence epilepsy.",
+    form:"Capsule / Syrup", strength:"250mg", dosing:"1\u20132 times daily" },
+
+  { name:"Zavzpret\u00AE", generic:"Zavegepant (migraine)", cat:"pain", icon:"\uD83D\uDC8A",
+    usRetail:1189.65, trumpRx:594.83, trumpOff:"50%",
+    indiaPrice:"\u2014", indiaUSD:0, indiaPer:"Not yet available in India",
+    indiaBrand:"Not available", source:"not-available",
+    savings:"\u2014",
+    desc:"CGRP receptor antagonist nasal spray for acute treatment of migraine. Novel non-oral option for migraine attacks.",
+    form:"Nasal Spray", strength:"10mg", dosing:"As needed" },
+
+  // ── Autoimmune (4) ──
+  { name:"Xeljanz\u00AE", generic:"Tofacitinib 5mg", cat:"autoimmune", icon:"\uD83D\uDC8A",
+    usRetail:2277.43, trumpRx:1518.30, trumpOff:"33%",
+    indiaPrice:"\u20B94,403", indiaUSD:52.84, indiaPer:"60 tablets (Tofajak/Xeljanz)",
+    indiaBrand:"Tofajak via Tata 1mg", source:"tata1mg",
+    savings:"97.7%",
+    desc:"JAK inhibitor for rheumatoid arthritis, psoriatic arthritis, and ulcerative colitis. First oral JAK inhibitor approved by the FDA.",
+    form:"Tablet", strength:"5mg / 10mg", dosing:"Twice daily" },
+
+  { name:"Abrilada\u00AE", generic:"Adalimumab (biosimilar)", cat:"autoimmune", icon:"\uD83D\uDC89",
+    usRetail:519.00, trumpRx:207.60, trumpOff:"60%",
+    indiaPrice:"\u20B97,700", indiaUSD:92.40, indiaPer:"per injection (Exemptia)",
+    indiaBrand:"Exemptia (Cadila) via 1mg", source:"tata1mg",
+    savings:"82.2%",
+    desc:"Adalimumab biosimilar (TNF-alpha inhibitor) for rheumatoid arthritis, Crohn's disease, psoriasis, and other autoimmune conditions.",
+    form:"Injection", strength:"40mg/0.8ml", dosing:"Every 2 weeks" },
+
+  { name:"Azulfidine\u00AE", generic:"Sulfasalazine 500mg", cat:"autoimmune", icon:"\uD83D\uDC8A",
+    usRetail:199.20, trumpRx:99.60, trumpOff:"50%",
+    indiaPrice:"\u20B937", indiaUSD:0.44, indiaPer:"strip of 10 (Saaz/Salazar)",
+    indiaBrand:"Saaz via Tata 1mg", source:"janaushadhi",
+    savings:"99.8%",
+    desc:"Disease-modifying antirheumatic drug (DMARD) for rheumatoid arthritis, ulcerative colitis, and Crohn's disease.",
+    form:"Tablet", strength:"500mg", dosing:"2\u20133 times daily" },
+
+  { name:"Eucrisa\u00AE", generic:"Crisaborole 2% (eczema)", cat:"autoimmune", icon:"\uD83E\uDDF4",
+    usRetail:792.40, trumpRx:158.48, trumpOff:"80%",
+    indiaPrice:"\u2014", indiaUSD:0, indiaPer:"Limited availability in India",
+    indiaBrand:"Not widely available", source:"not-available",
+    savings:"\u2014",
+    desc:"Topical PDE4 inhibitor for mild-to-moderate atopic dermatitis (eczema) in patients 2 years and older.",
+    form:"Ointment", strength:"2%", dosing:"Twice daily" },
+
+  // ── Fertility (3) ──
+  { name:"Cetrotide\u00AE", generic:"Cetrorelix 0.25mg", cat:"fertility", icon:"\uD83D\uDC89",
+    usRetail:380.00, trumpRx:190.00, trumpOff:"50%",
+    indiaPrice:"\u20B9937", indiaUSD:11.24, indiaPer:"per injection vial",
+    indiaBrand:"Cetrotide via Tata 1mg", source:"tata1mg",
+    savings:"97.0%",
+    desc:"GnRH antagonist used in IVF treatment to prevent premature ovulation during controlled ovarian stimulation.",
+    form:"Injection", strength:"0.25mg", dosing:"Once daily during IVF cycle" },
+
+  { name:"Gonal-F\u00AE", generic:"Follitropin Alfa", cat:"fertility", icon:"\uD83D\uDC89",
+    usRetail:3200.00, trumpRx:1600.00, trumpOff:"50%",
+    indiaPrice:"\u20B92,194", indiaUSD:26.33, indiaPer:"per 75 IU vial (Foliculin HP)",
+    indiaBrand:"Foliculin HP via Tata 1mg", source:"tata1mg",
+    savings:"99.2%",
+    desc:"Recombinant follicle-stimulating hormone (FSH) for ovarian stimulation in women undergoing IVF or fertility treatment.",
+    form:"Injection", strength:"75 IU\u2013450 IU", dosing:"Daily during stimulation" },
+
+  { name:"Ovidrel\u00AE", generic:"Choriogonadotropin Alfa", cat:"fertility", icon:"\uD83D\uDC89",
+    usRetail:240.00, trumpRx:120.00, trumpOff:"50%",
+    indiaPrice:"\u20B91,250", indiaUSD:15.00, indiaPer:"per pre-filled syringe",
+    indiaBrand:"Ovitrelle via Tata 1mg", source:"tata1mg",
+    savings:"93.8%",
+    desc:"Recombinant hCG for triggering final follicular maturation and ovulation in IVF and assisted reproductive technology cycles.",
+    form:"Injection", strength:"250mcg", dosing:"Single dose" },
+
+  // ── Smoking Cessation (1 - Nicotrol) ──
+  { name:"Nicotrol\u00AE", generic:"Nicotine Inhaler", cat:"smoking", icon:"\uD83C\uDF2C\uFE0F",
+    usRetail:495.00, trumpRx:247.50, trumpOff:"50%",
+    indiaPrice:"\u20B9187", indiaUSD:2.24, indiaPer:"per pack (Nicorette gum/patch)",
+    indiaBrand:"Nicorette via pharmacy", source:"tata1mg",
+    savings:"99.5%",
+    desc:"Nicotine replacement therapy to aid smoking cessation. Available in India as Nicorette gum and transdermal patches.",
+    form:"Inhaler / NRT", strength:"10mg cartridge", dosing:"As needed" },
+
+  // ── Hormone / Estrogen (2 more) ──
+  { name:"Premarin\u00AE Vaginal", generic:"Conjugated Estrogens Cream", cat:"hormone", icon:"\uD83E\uDDF4",
+    usRetail:340.00, trumpRx:170.00, trumpOff:"50%",
+    indiaPrice:"\u20B9391", indiaUSD:4.69, indiaPer:"14g tube (Premarin Vaginal)",
+    indiaBrand:"Premarin Cream via Tata 1mg", source:"tata1mg",
+    savings:"98.6%",
+    desc:"Topical estrogen cream for vaginal atrophy, dryness, and urogenital symptoms of menopause.",
+    form:"Vaginal Cream", strength:"0.625mg/g", dosing:"As prescribed" },
+
+  { name:"Estring\u00AE", generic:"Estradiol Vaginal Ring", cat:"hormone", icon:"\uD83D\uDC8D",
+    usRetail:580.00, trumpRx:290.00, trumpOff:"50%",
+    indiaPrice:"\u2014", indiaUSD:0, indiaPer:"Not available in India",
+    indiaBrand:"Not available", source:"not-available",
+    savings:"\u2014",
+    desc:"Low-dose estradiol vaginal ring for local treatment of vaginal atrophy symptoms in postmenopausal women.",
+    form:"Vaginal Ring", strength:"2mg (releases 7.5mcg/day)", dosing:"Every 90 days" },
+
+  // ── Growth Hormone (1) ──
+  { name:"Ngenla\u00AE", generic:"Somatrogon (growth hormone)", cat:"hormone", icon:"\uD83D\uDC89",
+    usRetail:4800.00, trumpRx:2400.00, trumpOff:"50%",
+    indiaPrice:"\u20B915,555", indiaUSD:186.66, indiaPer:"per 24mg pen",
+    indiaBrand:"Ngenla via specialty pharmacy", source:"tata1mg",
+    savings:"96.1%",
+    desc:"Long-acting growth hormone for pediatric patients with growth hormone deficiency. Administered once weekly instead of daily.",
+    form:"Injection Pen", strength:"24mg / 60mg", dosing:"Once weekly" },
+
+  // ── Urinary / Bladder (1) ──
+  { name:"Toviaz\u00AE", generic:"Fesoterodine 4mg", cat:"pain", icon:"\uD83D\uDC8A",
+    usRetail:395.00, trumpRx:197.50, trumpOff:"50%",
+    indiaPrice:"\u20B9320", indiaUSD:3.84, indiaPer:"strip of 10 (Toviaz generic)",
+    indiaBrand:"Generic Fesoterodine via pharmacy", source:"indian-generic",
+    savings:"99.0%",
+    desc:"Antimuscarinic agent for overactive bladder with symptoms of urinary urgency, frequency, and urge incontinence.",
+    form:"Extended-release Tablet", strength:"4mg / 8mg", dosing:"Once daily" },
+
+  // ── Metformin (common diabetes drug) ──
+  { name:"Metformin", generic:"Metformin 500mg", cat:"diabetes", icon:"\uD83D\uDC8A",
+    usRetail:78.00, trumpRx:39.00, trumpOff:"50%",
+    indiaPrice:"\u20B915", indiaUSD:0.18, indiaPer:"strip of 10 (Glycomet)",
+    indiaBrand:"Glycomet via Jan Aushadhi", source:"janaushadhi",
+    savings:"99.8%",
+    desc:"First-line medication for type 2 diabetes. The most prescribed diabetes medication worldwide, also used in PCOS treatment.",
+    form:"Tablet", strength:"500mg / 850mg / 1000mg", dosing:"1\u20133 times daily" },
+];
+
+let currentFilter = 'all';
+
+const sourceLabels = {
+  'janaushadhi': 'Jan Aushadhi',
+  'tata1mg': 'Tata 1mg',
+  'indian-generic': 'Indian Generic',
+  'not-available': 'Not in India'
+};
+
+const catLabels = {
+  'diabetes': 'Diabetes', 'heart': 'Heart & BP', 'hormone': 'Hormones',
+  'infection': 'Anti-Infective', 'gastro': 'Gastro', 'respiratory': 'Respiratory',
+  'pain': 'Pain & Neuro', 'autoimmune': 'Autoimmune', 'fertility': 'Fertility',
+  'smoking': 'Smoking Cessation'
+};
+
+// ── Populate dropdown ──
+function populateDropdown() {
+  const sel = document.getElementById('compareSelect');
+  drugs.forEach((d, i) => {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = d.name + ' (' + d.generic + ')';
+    sel.appendChild(opt);
+  });
+}
+
+// ── Quick Compare ──
+function quickCompare() {
+  const idx = document.getElementById('compareSelect').value;
+  const box = document.getElementById('compareResult');
+  if (idx === '') { box.classList.remove('show'); return; }
+  const d = drugs[idx];
+  const savingsUSD = d.indiaUSD > 0 ? (d.usRetail - d.indiaUSD).toFixed(2) : '\u2014';
+  box.innerHTML = `
+    <div class="compare-result-name">${d.icon} ${d.name}</div>
+    <div class="compare-result-generic">${d.generic} &bull; ${catLabels[d.cat] || d.cat}</div>
+    <div class="compare-price-row">
+      <span class="compare-price-label">US Retail Price</span>
+      <span class="compare-price-val us">$${d.usRetail.toLocaleString()}</span>
+    </div>
+    <div class="compare-price-row">
+      <span class="compare-price-label">TrumpRx Price</span>
+      <span class="compare-price-val trump">$${d.trumpRx.toLocaleString()} <small style="color:var(--text-muted);font-size:0.65rem;">(${d.trumpOff} off)</small></span>
+    </div>
+    <div class="compare-price-row">
+      <span class="compare-price-label">Indian Price (${sourceLabels[d.source] || d.source})</span>
+      <span class="compare-price-val india">${d.indiaPrice} <small style="color:var(--text-muted);font-size:0.65rem;">(~$${d.indiaUSD})</small></span>
+    </div>
+    ${d.savings !== '\u2014' ? `<span class="compare-savings-badge">${d.savings} cheaper than US retail</span>` : '<span class="compare-savings-badge" style="background:#f3f4f6;color:#6b7280;">Not available in India</span>'}
+    <button type="button" class="compare-view-link" onclick="showDetail(${idx})">View Details \u2192</button>
+  `;
+  box.classList.add('show');
+}
+
+// ── Render Drug Grid ──
+function renderDrugs(list) {
+  const grid = document.getElementById('drugGrid');
+  if (list.length === 0) {
+    grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:60px;font-family:Instrument Serif,serif;font-size:1.2rem;">No medicines found.</p>';
+    return;
+  }
+  grid.innerHTML = list.map(d => {
+    const idx = drugs.indexOf(d);
+    return `
+    <a class="drug-card" href="#" role="button" data-idx="${idx}">
+      <div class="card-visual">
+        <div class="card-pill-icon">${d.icon}</div>
+        <div class="card-category-tag">${d.cat}</div>
+      </div>
+      <div class="card-info">
+        <div class="card-drug-name">${d.name}</div>
+        <div class="card-generic">${d.generic}</div>
+        <div class="card-prices">
+          <span class="price-india">${d.indiaPrice}</span>
+          <span class="price-us">$${d.usRetail.toLocaleString()}</span>
+        </div>
+        <div class="card-savings">${d.savings !== '\u2014' ? d.savings + ' cheaper than US retail' : 'Price comparison unavailable'}</div>
+        <div class="card-trump-price">
+          TrumpRx: <strong>$${d.trumpRx.toLocaleString()}</strong> (${d.trumpOff} off) &bull; Indian Price: ${d.indiaPrice} ${d.indiaPer}
+        </div>
+        <span class="source-badge ${d.source}">${sourceLabels[d.source] || d.source}</span>
+        <div class="view-details">View Details</div>
+      </div>
+    </a>`;
+  }).join('');
+}
+
+// ── Event delegation for drug card taps (iOS-safe) ──
+document.getElementById('drugGrid').addEventListener('click', function(e) {
+  var card = e.target.closest('.drug-card');
+  if (card && card.dataset.idx !== undefined) {
+    e.preventDefault();
+    showDetail(parseInt(card.dataset.idx, 10));
+  }
+});
+
+// ── Filter ──
+function filterDrugs() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  let filtered = drugs;
+  if (currentFilter !== 'all') filtered = filtered.filter(d => d.cat === currentFilter);
+  if (q) filtered = filtered.filter(d =>
+    d.name.toLowerCase().includes(q) ||
+    d.generic.toLowerCase().includes(q) ||
+    d.cat.toLowerCase().includes(q)
+  );
+  renderDrugs(filtered);
+}
+
+function setFilter(cat, el) {
+  currentFilter = cat;
+  document.querySelectorAll('.filter-pill').forEach(function(b) { b.classList.remove('active'); });
+  if (el) el.classList.add('active');
+  filterDrugs();
+}
+
+// ── Detail Page ──
+function showDetail(idx) {
+  const d = drugs[idx];
+  document.getElementById('homePage').classList.add('hidden');
+  const dp = document.getElementById('detailPage');
+  dp.classList.add('show');
+  window.scrollTo(0, 0);
+
+  const maxPrice = d.usRetail;
+  const usBarW = 100;
+  const trumpBarW = Math.max((d.trumpRx / maxPrice) * 100, 8);
+  const indiaBarW = d.indiaUSD > 0 ? Math.max((d.indiaUSD / maxPrice) * 100, 3) : 0;
+
+  const savingsVsUS = d.indiaUSD > 0 ? '$' + (d.usRetail - d.indiaUSD).toFixed(2) : '\u2014';
+  const savingsVsTrump = d.indiaUSD > 0 ? '$' + (d.trumpRx - d.indiaUSD).toFixed(2) : '\u2014';
+
+  document.getElementById('detailContent').innerHTML = `
+    <div class="detail-layout">
+      <div class="detail-visual">
+        <div class="detail-icon">${d.icon}</div>
+        <div class="detail-source-tag">
+          <span class="source-badge ${d.source}">${sourceLabels[d.source] || d.source}</span>
+        </div>
+      </div>
+      <div class="detail-right">
+        <div class="detail-drug-name">${d.name}</div>
+        <div class="detail-generic-name">${d.generic}</div>
+        ${d.savings !== '\u2014' ? `<div class="detail-off-badge">${d.savings} cheaper than US retail</div>` : `<div class="detail-off-badge" style="color:var(--text-muted);">Price comparison unavailable</div>`}
+
+        <div class="detail-savings-box">
+          <div class="detail-savings-title">Savings at a Glance</div>
+          <div class="detail-price-line">
+            <span class="detail-price-label">US Retail Price</span>
+            <span class="detail-price-value us-retail">$${d.usRetail.toLocaleString()}</span>
+          </div>
+          <div class="detail-price-line">
+            <span class="detail-price-label">TrumpRx Price (${d.trumpOff} off)</span>
+            <span class="detail-price-value trump-price">$${d.trumpRx.toLocaleString()}</span>
+          </div>
+          <div class="detail-price-line">
+            <span class="detail-price-label">Indian Price (${sourceLabels[d.source] || d.source}) ~$${d.indiaUSD}</span>
+            <span class="detail-price-value india-price">${d.indiaPrice}</span>
+          </div>
+          <div class="detail-price-line">
+            <span class="detail-price-label">You Save vs US Retail</span>
+            <span class="detail-price-value savings-val">${savingsVsUS}</span>
+          </div>
+          <div class="detail-price-line">
+            <span class="detail-price-label">You Save vs TrumpRx</span>
+            <span class="detail-price-value savings-val">${savingsVsTrump}</span>
+          </div>
+        </div>
+
+        <div class="detail-info-section">
+          <div class="detail-info-title">Drug Information</div>
+          <div class="detail-info-row">
+            <span class="detail-info-label">Form</span>
+            <span class="detail-info-val">${d.form || '\u2014'}</span>
+          </div>
+          <div class="detail-info-row">
+            <span class="detail-info-label">Strength</span>
+            <span class="detail-info-val">${d.strength || '\u2014'}</span>
+          </div>
+          <div class="detail-info-row">
+            <span class="detail-info-label">Dosing</span>
+            <span class="detail-info-val">${d.dosing || '\u2014'}</span>
+          </div>
+          <div class="detail-info-row">
+            <span class="detail-info-label">Category</span>
+            <span class="detail-info-val">${catLabels[d.cat] || d.cat}</span>
+          </div>
+          <div class="detail-info-row">
+            <span class="detail-info-label">Indian Brand</span>
+            <span class="detail-info-val">${d.indiaBrand}</span>
+          </div>
+          <div class="detail-info-row">
+            <span class="detail-info-label">Indian Pricing</span>
+            <span class="detail-info-val">${d.indiaPrice} ${d.indiaPer}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-bar-compare">
+      <div class="detail-bar-title">Visual Price Comparison</div>
+      <div class="detail-bar-row">
+        <div class="detail-bar-label">US Retail</div>
+        <div class="detail-bar-track">
+          <div class="detail-bar-fill us-bar" style="width:${usBarW}%;">$${d.usRetail.toLocaleString()}</div>
+        </div>
+      </div>
+      <div class="detail-bar-row">
+        <div class="detail-bar-label">TrumpRx</div>
+        <div class="detail-bar-track">
+          <div class="detail-bar-fill trump-bar" style="width:${trumpBarW}%;">$${d.trumpRx.toLocaleString()}</div>
+        </div>
+      </div>
+      ${d.indiaUSD > 0 ? `
+      <div class="detail-bar-row">
+        <div class="detail-bar-label">India (${sourceLabels[d.source] || d.source})</div>
+        <div class="detail-bar-track">
+          <div class="detail-bar-fill india-bar" style="width:${indiaBarW}%;min-width:80px;">${d.indiaPrice} (~$${d.indiaUSD})</div>
+        </div>
+      </div>` : `
+      <div class="detail-bar-row">
+        <div class="detail-bar-label">India</div>
+        <div class="detail-bar-track">
+          <div style="padding:6px 10px;font-size:0.82rem;color:var(--text-muted);">Not available in India</div>
+        </div>
+      </div>`}
+    </div>
+
+    <div style="margin-top:32px;padding:24px;background:var(--card-bg);">
+      <div class="detail-info-title">About this medicine</div>
+      <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.7;">${d.desc || 'No additional information available.'}</p>
+    </div>
+  `;
+}
+
+function goHome() {
+  document.getElementById('homePage').classList.remove('hidden');
+  document.getElementById('detailPage').classList.remove('show');
+  window.scrollTo(0, 0);
+}
+
+// ── Bar Chart Dropdown ──
+function populateBarDropdown() {
+  const sel = document.getElementById('barChartSelect');
+  // Only show drugs that have India pricing
+  drugs.forEach((d, i) => {
+    if (d.indiaUSD > 0) {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = d.name + ' — ' + d.generic;
+      sel.appendChild(opt);
+    }
+  });
+}
+
+// Helper: set bar size based on mobile/desktop layout
+function setBarSize(el, value, maxPrice) {
+  var isMobile = window.innerWidth <= 600;
+  var percent = Math.max((value / maxPrice) * 100, 3);
+  if (isMobile) {
+    el.style.width = percent + '%';
+    el.style.height = '36px';
+  } else {
+    el.style.height = Math.max(Math.round((value / maxPrice) * 280), 3) + 'px';
+    el.style.width = '100%';
+  }
+}
+
+// Helper: force reflow for mobile Safari
+function forceReflow(el) {
+  el.style.display = 'none';
+  el.offsetHeight;
+  el.style.display = '';
+}
+
+function updateBarChart() {
+  var idx = document.getElementById('barChartSelect').value;
+  if (idx === '') return;
+  var d = drugs[idx];
+  var maxPrice = d.usRetail;
+
+  // Update drug name
+  document.getElementById('barDrugName').textContent = d.generic + ' (' + d.name + ')';
+
+  // Update prices
+  document.getElementById('barPriceUS').innerHTML = '$' + d.usRetail.toLocaleString();
+  document.getElementById('barPriceTrump').innerHTML = '$' + d.trumpRx.toLocaleString();
+  document.getElementById('barPriceIndia').innerHTML = d.indiaUSD > 0 ? '$' + d.indiaUSD : '\u2014';
+
+  // Update India source label under bar chart
+  document.getElementById('barIndiaSource').textContent = sourceLabels[d.source] || 'Indian Price';
+
+  // Update bars — uses width on mobile, height on desktop
+  var barUS = document.getElementById('barBlockUS');
+  var barTrump = document.getElementById('barBlockTrump');
+  var barIndia = document.getElementById('barBlockIndia');
+
+  setBarSize(barUS, d.usRetail, maxPrice);
+  setBarSize(barTrump, d.trumpRx, maxPrice);
+  setBarSize(barIndia, d.indiaUSD > 0 ? d.indiaUSD : 0, maxPrice);
+
+  // Force reflow for mobile Safari rendering
+  forceReflow(document.getElementById('barChartContainer'));
+}
+
+// ── Attach event listeners for selects (iOS-safe, no inline onchange) ──
+document.getElementById('compareSelect').addEventListener('change', function() { quickCompare(); });
+document.getElementById('barChartSelect').addEventListener('change', function() { updateBarChart(); });
+
+// ── Initialize ──
+populateDropdown();
+populateBarDropdown();
+// Set initial bar chart to Protonix (index 7 = Pantoprazole)
+document.getElementById('barChartSelect').value = 7;
+updateBarChart();
+renderDrugs(drugs);
+</script>
+</body>
+</html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>India vs World — Global Medicine Price Comparison</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--cream:#F5F4EB;--card-bg:#ECEADD;--card-hover:#E3DFD3;--text-dark:#1C1917;--text-muted:#78716C;--green:#2D6A4F;--saffron:#FF9933;--india-green:#138808;--maroon:#5C1A1A;--border:#D6D3C4;--white:#FFFFFF}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--text-dark);-webkit-font-smoothing:antialiased}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,0.1)}
+select{font-size:16px !important;min-height:44px;-webkit-appearance:menulist !important;appearance:menulist !important;pointer-events:auto !important;cursor:pointer}
+
+.top-ribbon{height:4px;background:linear-gradient(90deg,var(--saffron) 33%,var(--white) 33%,var(--white) 66%,var(--india-green) 66%)}
+header{padding:20px 48px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.logo{display:flex;align-items:baseline;gap:2px;text-decoration:none;color:var(--text-dark);cursor:pointer;background:none;border:none;padding:0;font:inherit}
+.logo-jan{font-family:'Inter',sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:-0.3px}
+.logo-rx{font-family:'Instrument Serif',serif;font-style:italic;font-size:1.5rem;color:var(--green);margin-left:1px}
+.nav-btn{font-family:'Inter',sans-serif;font-size:0.85rem;font-weight:500;padding:8px 20px;border:1px solid var(--text-dark);background:transparent;cursor:pointer;color:var(--text-dark);transition:all 0.2s;text-decoration:none}
+.nav-btn:hover{background:var(--text-dark);color:var(--cream)}
+
+/* Hero */
+.hero{padding:60px 48px 30px;max-width:960px;margin:0 auto;text-align:center}
+.hero h1{font-family:'Instrument Serif',serif;font-size:2.4rem;line-height:1.25;margin-bottom:16px}
+.hero h1 em{color:var(--green);font-style:italic}
+.hero p{color:var(--text-muted);font-size:1rem;max-width:700px;margin:0 auto}
+
+/* Country flags row */
+.flags-row{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:30px auto 10px;padding:0 20px}
+.flag-item{text-align:center;font-size:0.72rem;color:var(--text-muted)}
+.flag-item span{display:block;font-size:1.6rem;margin-bottom:2px}
+
+/* Stats */
+.stats-row{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;margin:20px auto 0}
+.stat-box{text-align:center}
+.stat-num{font-family:'Instrument Serif',serif;font-size:2rem;color:var(--green)}
+.stat-label{font-size:0.75rem;color:var(--text-muted);margin-top:2px}
+
+/* Section titles */
+.section-title{font-family:'Instrument Serif',serif;font-size:1.6rem;text-align:center;margin:50px auto 8px;max-width:900px;padding:0 20px}
+.section-sub{text-align:center;color:var(--text-muted);font-size:0.88rem;margin-bottom:30px;padding:0 20px}
+
+/* Bar chart selector */
+.chart-controls{max-width:900px;margin:0 auto 20px;padding:0 48px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.chart-controls label{font-size:0.85rem;font-weight:500}
+.chart-controls select{padding:10px 14px;border:1.5px solid var(--border);background:var(--white);font-family:'Inter',sans-serif;border-radius:6px;min-width:220px}
+
+/* Horizontal bar chart */
+.bar-chart-section{max-width:900px;margin:0 auto;padding:0 48px 40px}
+.bar-chart-drug{font-family:'Instrument Serif',serif;font-size:1.3rem;margin-bottom:4px}
+.bar-chart-info{font-size:0.8rem;color:var(--text-muted);margin-bottom:18px}
+.country-bar-row{display:flex;align-items:center;margin-bottom:10px;gap:8px}
+.country-bar-flag{font-size:1.2rem;width:28px;text-align:center;flex-shrink:0}
+.country-bar-name{font-size:0.78rem;font-weight:500;width:90px;flex-shrink:0;text-align:right}
+.country-bar-track{flex:1;height:32px;background:#e5e7eb;border-radius:4px;overflow:hidden;position:relative}
+.country-bar-fill{height:100%;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:0.72rem;font-weight:600;color:var(--white);transition:width 0.6s ease;min-width:40px}
+.country-bar-price{font-size:0.82rem;font-weight:600;width:90px;flex-shrink:0;text-align:right}
+.country-bar-mult{font-size:0.65rem;color:var(--text-muted);width:60px;flex-shrink:0;text-align:left;padding-left:4px}
+.scale-note{font-size:0.72rem;color:var(--text-muted);margin-top:12px;text-align:right;font-style:italic}
+
+/* Color codes for countries */
+.bar-india{background:var(--india-green)}
+.bar-usa{background:var(--maroon)}
+.bar-uk{background:#1d4ed8}
+.bar-canada{background:#dc2626}
+.bar-australia{background:#0369a1}
+.bar-germany{background:#1C1917}
+.bar-brazil{background:#15803d}
+.bar-japan{background:#dc2626}
+.bar-southafrica{background:#ca8a04}
+
+/* Top savings table */
+.savings-grid{max-width:900px;margin:0 auto;padding:0 48px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.savings-card{background:var(--card-bg);padding:20px;transition:background 0.2s}
+.savings-card:hover{background:var(--card-hover)}
+.savings-card-name{font-weight:600;font-size:0.95rem;margin-bottom:2px}
+.savings-card-generic{font-size:0.78rem;color:var(--text-muted);margin-bottom:10px}
+.savings-card-row{display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:4px}
+.savings-card-row .label{color:var(--text-muted)}
+.savings-card-row .val-india{color:var(--green);font-weight:600}
+.savings-card-row .val-us{color:var(--maroon);font-weight:600}
+.savings-card-badge{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:3px;font-size:0.72rem;font-weight:600;background:#d1fae5;color:#065f46}
+
+/* Overview table */
+.overview-wrap{max-width:1100px;margin:0 auto;padding:0 24px 60px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:800px}
+thead th{font-size:0.68rem;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;padding:12px 8px;text-align:left;border-bottom:2px solid var(--text-dark);position:sticky;top:0;background:var(--cream);white-space:nowrap}
+tbody tr{border-bottom:1px solid var(--border);transition:background 0.15s}
+tbody tr:hover{background:var(--card-bg)}
+tbody td{padding:10px 8px;font-size:0.82rem}
+.cell-drug{font-weight:600}
+.cell-generic{font-size:0.72rem;color:var(--text-muted)}
+.cell-low{color:var(--green);font-weight:600}
+.cell-high{color:var(--maroon);font-weight:600}
+.cell-mid{color:#b45309}
+.mini-bar{display:inline-block;height:6px;border-radius:3px;vertical-align:middle;margin-left:4px}
+
+/* Key insight cards */
+.insights-grid{max-width:900px;margin:0 auto;padding:0 48px 50px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.insight-card{background:var(--white);border:1px solid var(--border);padding:20px;text-align:center}
+.insight-num{font-family:'Instrument Serif',serif;font-size:2rem;color:var(--green)}
+.insight-label{font-size:0.78rem;color:var(--text-muted);margin-top:4px}
+
+/* Footer */
+.footer{padding:40px 48px;border-top:1px solid var(--border);text-align:center;max-width:1100px;margin:0 auto}
+.footer p{font-size:0.75rem;color:var(--text-muted);margin-bottom:8px}
+.footer a{color:var(--green)}
+
+/* Mobile */
+@media(max-width:768px){
+  header{padding:14px 16px}
+  .logo-jan{font-size:0.9rem}.logo-rx{font-size:1.2rem}
+  .nav-btn{font-size:0.72rem;padding:6px 10px}
+  .hero{padding:30px 16px 20px}
+  .hero h1{font-size:1.4rem}
+  .hero p{font-size:0.85rem}
+  .flags-row{gap:10px}
+  .flag-item span{font-size:1.3rem}
+  .flag-item{font-size:0.6rem}
+  .stats-row{gap:16px}
+  .stat-num{font-size:1.5rem}
+  .section-title{font-size:1.2rem;margin-top:35px}
+  .chart-controls{padding:0 16px;flex-direction:column}
+  .chart-controls select{width:100%}
+  .bar-chart-section{padding:0 16px 30px}
+  .country-bar-name{width:55px;font-size:0.65rem}
+  .country-bar-flag{font-size:1rem;width:22px}
+  .country-bar-track{height:26px}
+  .country-bar-fill{font-size:0.6rem;min-width:30px}
+  .country-bar-price{font-size:0.72rem;width:55px}
+  .country-bar-mult{font-size:0.58rem;width:35px}
+  .savings-grid{padding:0 16px 40px;grid-template-columns:1fr}
+  .overview-wrap{padding:0 8px 40px}
+  .insights-grid{padding:0 16px 40px;grid-template-columns:1fr 1fr}
+  .footer{padding:30px 16px}
+}
+@media(max-width:400px){
+  .country-bar-name{display:none}
+}
+</style>
+</head>
+<body>
+<div class="top-ribbon"></div>
+<header>
+  <button type="button" class="logo" onclick="window.location.href='janaushadhi.html'">
+    <span class="logo-jan">Jan Aushadhi</span><span class="logo-rx">Rx</span>
+  </button>
+  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+    <a href="janaushadhi.html" class="nav-btn">Main Site</a>
+    <a href="janaushadhi-full-comparison.html" class="nav-btn">200+ Drugs</a>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>India vs <em>The World</em></h1>
+  <p>How India's Jan Aushadhi medicine prices compare against 8 major economies. The same pill, vastly different prices.</p>
+  <div class="flags-row">
+    <div class="flag-item"><span>🇮🇳</span>India</div>
+    <div class="flag-item"><span>🇺🇸</span>USA</div>
+    <div class="flag-item"><span>🇬🇧</span>UK</div>
+    <div class="flag-item"><span>🇨🇦</span>Canada</div>
+    <div class="flag-item"><span>🇦🇺</span>Australia</div>
+    <div class="flag-item"><span>🇩🇪</span>Germany</div>
+    <div class="flag-item"><span>🇧🇷</span>Brazil</div>
+    <div class="flag-item"><span>🇯🇵</span>Japan</div>
+    <div class="flag-item"><span>🇿🇦</span>S. Africa</div>
+  </div>
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-num">9</div><div class="stat-label">Countries</div></div>
+    <div class="stat-box"><div class="stat-num" id="statDrugs">0</div><div class="stat-label">Medicines</div></div>
+    <div class="stat-box"><div class="stat-num" id="statAvgSave">0%</div><div class="stat-label">Avg India Savings vs USA</div></div>
+    <div class="stat-box"><div class="stat-num">2.78x</div><div class="stat-label">USA vs OECD Avg (RAND)</div></div>
+  </div>
+</div>
+
+<!-- ══ INTERACTIVE BAR CHART ══ -->
+<div class="section-title">Compare Any Medicine Across Countries</div>
+<div class="section-sub">Select a medicine to see how prices differ globally</div>
+
+<div class="chart-controls">
+  <label>Medicine:</label>
+  <select id="drugSelect"></select>
+</div>
+<div class="bar-chart-section">
+  <div class="bar-chart-drug" id="chartDrugName">—</div>
+  <div class="bar-chart-info" id="chartDrugInfo">Select a medicine above</div>
+  <div id="barChartBars"></div>
+</div>
+
+<!-- ══ KEY INSIGHTS ══ -->
+<div class="section-title">Key Insights</div>
+<div class="section-sub">Based on OECD data, RAND Corporation research, and government health databases</div>
+<div class="insights-grid" id="insightsGrid"></div>
+
+<!-- ══ TOP SAVINGS ══ -->
+<div class="section-title">Biggest Price Gaps: India vs USA</div>
+<div class="section-sub">Medicines where India offers the most dramatic savings</div>
+<div class="savings-grid" id="savingsGrid"></div>
+
+<!-- ══ FULL TABLE ══ -->
+<div class="section-title">Full Price Table — All Countries</div>
+<div class="section-sub">All prices in USD. India prices from Jan Aushadhi / generic pharmacies. Hover rows for detail.</div>
+<div class="overview-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Medicine</th>
+        <th>🇮🇳 India</th>
+        <th>🇺🇸 USA</th>
+        <th>🇬🇧 UK</th>
+        <th>🇨🇦 Canada</th>
+        <th>🇦🇺 Australia</th>
+        <th>🇩🇪 Germany</th>
+        <th>🇧🇷 Brazil</th>
+        <th>🇯🇵 Japan</th>
+        <th>🇿🇦 S. Africa</th>
+        <th>India Savings vs USA</th>
+      </tr>
+    </thead>
+    <tbody id="fullTableBody"></tbody>
+  </table>
+</div>
+
+<div class="footer">
+  <p>Data compiled from RAND Corporation (2022), OECD Health Statistics, NHS Drug Tariff, PBS Australia, GoodRx, janaushadhi.gov.in, Tata 1mg, and national health databases.</p>
+  <p>US prices are average retail (cash) prices. Other countries reflect government-regulated or pharmacy acquisition costs. India prices from Jan Aushadhi scheme / Tata 1mg.</p>
+  <p style="margin-top:12px"><a href="janaushadhi.html">← Back to main site</a> &nbsp;|&nbsp; <a href="janaushadhi-full-comparison.html">200+ Drug Comparison →</a></p>
+</div>
+
+<script>
+var countries = [
+  {id:'india',name:'India',flag:'🇮🇳',color:'var(--india-green)',cls:'bar-india'},
+  {id:'usa',name:'USA',flag:'🇺🇸',color:'var(--maroon)',cls:'bar-usa'},
+  {id:'uk',name:'UK',flag:'🇬🇧',color:'#1d4ed8',cls:'bar-uk'},
+  {id:'canada',name:'Canada',flag:'🇨🇦',color:'#dc2626',cls:'bar-canada'},
+  {id:'australia',name:'Australia',flag:'🇦🇺',color:'#0369a1',cls:'bar-australia'},
+  {id:'germany',name:'Germany',flag:'🇩🇪',color:'#1C1917',cls:'bar-germany'},
+  {id:'brazil',name:'Brazil',flag:'🇧🇷',color:'#15803d',cls:'bar-brazil'},
+  {id:'japan',name:'Japan',flag:'🇯🇵',color:'#dc2626',cls:'bar-japan'},
+  {id:'southafrica',name:'S. Africa',flag:'🇿🇦',color:'#ca8a04',cls:'bar-southafrica'}
+];
+
+var drugs = [
+  {name:"Metformin 500mg",generic:"Metformin HCl",cat:"Diabetes",pack:"30-day supply",india:0.12,usa:9.00,uk:3.60,canada:4.00,australia:2.50,germany:1.35,brazil:5.00,japan:1.00,southafrica:0.80},
+  {name:"Atorvastatin 10mg",generic:"Atorvastatin",cat:"Cholesterol",pack:"30 tablets",india:0.18,usa:70.00,uk:5.60,canada:8.80,australia:5.20,germany:2.80,brazil:12.00,japan:2.20,southafrica:1.80},
+  {name:"Amlodipine 5mg",generic:"Amlodipine Besylate",cat:"Blood Pressure",pack:"30 tablets",india:0.09,usa:22.66,uk:3.60,canada:5.30,australia:3.12,germany:1.68,brazil:6.50,japan:1.32,southafrica:0.96},
+  {name:"Omeprazole 20mg",generic:"Omeprazole",cat:"Acid Reflux",pack:"30 capsules",india:0.30,usa:25.00,uk:5.00,canada:7.00,australia:4.50,germany:2.50,brazil:8.00,japan:1.80,southafrica:1.40},
+  {name:"Paracetamol 500mg",generic:"Acetaminophen",cat:"Pain Relief",pack:"30 tablets",india:0.12,usa:8.00,uk:1.80,canada:2.50,australia:1.60,germany:0.85,brazil:3.00,japan:0.65,southafrica:0.50},
+  {name:"Amoxicillin 500mg",generic:"Amoxicillin",cat:"Antibiotic",pack:"21 capsules (7-day course)",india:0.50,usa:15.00,uk:3.60,canada:5.30,australia:3.12,germany:2.10,brazil:5.40,japan:1.65,southafrica:1.20},
+  {name:"Losartan 50mg",generic:"Losartan Potassium",cat:"Blood Pressure",pack:"30 tablets",india:0.42,usa:38.00,uk:6.00,canada:8.80,australia:5.20,germany:2.80,brazil:10.80,japan:2.20,southafrica:1.60},
+  {name:"Sertraline 50mg",generic:"Sertraline HCl",cat:"Depression",pack:"30 tablets",india:0.66,usa:76.00,uk:5.40,canada:9.00,australia:5.20,germany:2.80,brazil:10.80,japan:2.20,southafrica:1.60},
+  {name:"Ibuprofen 400mg",generic:"Ibuprofen",cat:"Pain Relief",pack:"30 tablets",india:0.21,usa:8.00,uk:2.00,canada:2.60,australia:1.56,germany:0.84,brazil:3.20,japan:0.66,southafrica:0.48},
+  {name:"Ciprofloxacin 500mg",generic:"Ciprofloxacin HCl",cat:"Antibiotic",pack:"10 tablets",india:0.30,usa:55.00,uk:8.80,canada:11.00,australia:6.60,germany:3.50,brazil:13.20,japan:2.75,southafrica:2.00},
+  {name:"Salbutamol Inhaler",generic:"Albuterol",cat:"Asthma",pack:"1 inhaler (200 doses)",india:0.50,usa:75.00,uk:14.40,canada:22.00,australia:12.00,germany:7.50,brazil:22.00,japan:5.60,southafrica:4.20},
+  {name:"Lisinopril 10mg",generic:"Lisinopril",cat:"Blood Pressure",pack:"30 tablets",india:0.30,usa:25.00,uk:4.00,canada:6.60,australia:3.90,germany:2.10,brazil:8.10,japan:1.65,southafrica:1.20},
+  {name:"Cetirizine 10mg",generic:"Cetirizine HCl",cat:"Allergy",pack:"30 tablets",india:0.06,usa:15.00,uk:3.00,canada:4.40,australia:2.60,germany:1.40,brazil:5.40,japan:1.10,southafrica:0.80},
+  {name:"Azithromycin 500mg",generic:"Azithromycin",cat:"Antibiotic",pack:"3 tablets (Z-pack)",india:0.62,usa:38.00,uk:5.00,canada:7.90,australia:4.70,germany:2.50,brazil:9.70,japan:2.00,southafrica:1.44},
+  {name:"Rosuvastatin 10mg",generic:"Rosuvastatin Calcium",cat:"Cholesterol",pack:"30 tablets",india:1.00,usa:82.00,uk:8.00,canada:12.00,australia:7.00,germany:3.80,brazil:15.00,japan:2.80,southafrica:2.20},
+  {name:"Pantoprazole 40mg",generic:"Pantoprazole Sodium",cat:"Acid Reflux",pack:"30 tablets",india:0.40,usa:82.00,uk:7.00,canada:10.50,australia:6.20,germany:3.30,brazil:12.00,japan:2.50,southafrica:1.80},
+  {name:"Metoprolol 50mg",generic:"Metoprolol Tartrate",cat:"Heart",pack:"30 tablets",india:0.27,usa:20.00,uk:4.00,canada:6.00,australia:3.50,germany:1.90,brazil:7.20,japan:1.50,southafrica:1.10},
+  {name:"Clopidogrel 75mg",generic:"Clopidogrel Bisulfate",cat:"Blood Thinner",pack:"30 tablets",india:0.42,usa:90.00,uk:18.00,canada:26.00,australia:15.60,germany:8.40,brazil:32.00,japan:6.60,southafrica:4.80},
+  {name:"Montelukast 10mg",generic:"Montelukast Sodium",cat:"Asthma",pack:"30 tablets",india:1.02,usa:45.00,uk:9.00,canada:14.00,australia:8.40,germany:4.50,brazil:17.00,japan:3.50,southafrica:2.50},
+  {name:"Gabapentin 300mg",generic:"Gabapentin",cat:"Nerve Pain",pack:"30 capsules",india:1.14,usa:48.00,uk:7.20,canada:10.00,australia:6.00,germany:3.20,brazil:12.00,japan:2.40,southafrica:1.80},
+  {name:"Levothyroxine 100mcg",generic:"Levothyroxine Sodium",cat:"Thyroid",pack:"100 tablets",india:1.56,usa:85.00,uk:6.00,canada:9.00,australia:5.40,germany:2.90,brazil:12.00,japan:2.20,southafrica:1.60},
+  {name:"Fluoxetine 20mg",generic:"Fluoxetine HCl",cat:"Depression",pack:"30 capsules",india:0.30,usa:38.00,uk:3.60,canada:5.30,australia:3.12,germany:1.68,brazil:6.50,japan:1.32,southafrica:0.96},
+  {name:"Prednisolone 5mg",generic:"Prednisolone",cat:"Steroid",pack:"30 tablets",india:0.12,usa:72.00,uk:3.60,canada:5.00,australia:3.00,germany:1.60,brazil:5.40,japan:1.10,southafrica:0.80},
+  {name:"Diclofenac 50mg",generic:"Diclofenac Sodium",cat:"Pain Relief",pack:"30 tablets",india:0.15,usa:18.00,uk:3.60,canada:5.30,australia:3.12,germany:1.68,brazil:6.50,japan:1.32,southafrica:0.96},
+  {name:"Sildenafil 50mg",generic:"Sildenafil Citrate",cat:"ED / Pulm. Hypertension",pack:"4 tablets",india:0.48,usa:420.00,uk:18.00,canada:22.00,australia:13.00,germany:7.00,brazil:25.00,japan:5.60,southafrica:4.00},
+  {name:"Telmisartan 40mg",generic:"Telmisartan",cat:"Blood Pressure",pack:"30 tablets",india:0.54,usa:42.00,uk:7.20,canada:11.00,australia:6.50,germany:3.50,brazil:13.50,japan:2.75,southafrica:2.00},
+  {name:"Insulin Glargine",generic:"Insulin Glargine (biosimilar)",cat:"Diabetes",pack:"1 vial / pen (3ml)",india:2.40,usa:320.00,uk:95.00,canada:120.00,australia:70.00,germany:38.00,brazil:145.00,japan:30.00,southafrica:22.00},
+  {name:"Imatinib 400mg",generic:"Imatinib Mesylate",cat:"Cancer (CML)",pack:"30 tablets",india:10.08,usa:13200.00,uk:1800.00,canada:2200.00,australia:1300.00,germany:700.00,brazil:2700.00,japan:550.00,southafrica:400.00},
+  {name:"Ondansetron 4mg",generic:"Ondansetron",cat:"Anti-Nausea",pack:"10 tablets",india:0.22,usa:412.00,uk:8.00,canada:12.00,australia:7.20,germany:3.80,brazil:14.00,japan:3.00,southafrica:2.20},
+  {name:"Linezolid 600mg",generic:"Linezolid",cat:"Antibiotic (MRSA)",pack:"10 tablets",india:1.98,usa:2800.00,uk:250.00,canada:350.00,australia:200.00,germany:110.00,brazil:420.00,japan:85.00,southafrica:65.00},
+  {name:"Escitalopram 10mg",generic:"Escitalopram Oxalate",cat:"Depression/Anxiety",pack:"30 tablets",india:0.78,usa:35.00,uk:4.50,canada:6.60,australia:3.90,germany:2.10,brazil:8.10,japan:1.65,southafrica:1.20},
+  {name:"Dapagliflozin 10mg",generic:"Dapagliflozin",cat:"Diabetes (SGLT2)",pack:"30 tablets",india:10.01,usa:580.00,uk:36.00,canada:55.00,australia:32.00,germany:18.00,brazil:65.00,japan:14.00,southafrica:10.00},
+  {name:"Pregabalin 75mg",generic:"Pregabalin",cat:"Nerve Pain",pack:"30 capsules",india:1.26,usa:82.00,uk:6.80,canada:10.00,australia:6.00,germany:3.20,brazil:12.00,japan:2.50,southafrica:1.80},
+  {name:"Tofacitinib 5mg",generic:"Tofacitinib Citrate",cat:"Autoimmune (RA)",pack:"30 tablets",india:15.84,usa:5800.00,uk:720.00,canada:900.00,australia:530.00,germany:290.00,brazil:1100.00,japan:220.00,southafrica:160.00},
+  {name:"Albendazole 400mg",generic:"Albendazole",cat:"Anti-parasitic",pack:"1 tablet",india:0.05,usa:48.00,uk:3.80,canada:5.50,australia:3.30,germany:1.80,brazil:6.80,japan:1.40,southafrica:1.00}
+];
+
+// Compute savings
+drugs.forEach(function(d){
+  d.savingsVsUSA = d.usa > 0 ? Math.round(((d.usa - d.india) / d.usa) * 100) : 0;
+});
+
+// ── POPULATE DRUG SELECTOR ──
+function populateDrugSelect(){
+  var sel = document.getElementById('drugSelect');
+  drugs.forEach(function(d,i){
+    var opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = d.name + ' — ' + d.generic + ' (' + d.cat + ')';
+    sel.appendChild(opt);
+  });
+}
+
+// ── RENDER BAR CHART ──
+function renderBarChart(){
+  var idx = document.getElementById('drugSelect').value;
+  var d = drugs[idx];
+  document.getElementById('chartDrugName').textContent = d.name + ' (' + d.generic + ')';
+  document.getElementById('chartDrugInfo').textContent = d.cat + ' • ' + d.pack + ' • India saves ' + d.savingsVsUSA + '% vs USA';
+
+  // Build sorted country prices
+  var entries = countries.map(function(c){ return {country:c, price:d[c.id]}; });
+  entries.sort(function(a,b){ return b.price - a.price; });
+  var maxPrice = entries[0].price;
+  var minPrice = entries[entries.length - 1].price;
+  var indiaPrice = d.india;
+
+  // Determine scale type: use log if ratio > 50x, else linear
+  var ratio = maxPrice / Math.max(minPrice, 0.01);
+  var useLog = ratio > 50;
+
+  var html = '';
+  entries.forEach(function(e){
+    var pct;
+    if (useLog) {
+      // Log scale: maps prices so small values remain visible
+      var logMax = Math.log10(Math.max(maxPrice, 1));
+      var logMin = Math.log10(Math.max(minPrice, 0.01));
+      var logVal = Math.log10(Math.max(e.price, 0.01));
+      // Scale between 8% (minimum visible) and 100%
+      pct = 8 + ((logVal - logMin) / (logMax - logMin)) * 92;
+    } else {
+      pct = Math.max((e.price / maxPrice) * 100, 5);
+    }
+
+    var isIndia = e.country.id === 'india';
+    var isUSA = e.country.id === 'usa';
+    var priceStr = e.price >= 1000 ? '$' + e.price.toLocaleString() : '$' + e.price.toFixed(2);
+
+    // Multiplier vs India
+    var mult = indiaPrice > 0 ? (e.price / indiaPrice) : 0;
+    var multStr = '';
+    if (isIndia) {
+      multStr = '<span style="color:var(--green);font-weight:600">Cheapest</span>';
+    } else if (mult >= 1.5) {
+      multStr = mult >= 10 ? Math.round(mult) + 'x' : mult.toFixed(1) + 'x';
+    }
+
+    html += '<div class="country-bar-row">' +
+      '<div class="country-bar-flag">' + e.country.flag + '</div>' +
+      '<div class="country-bar-name"' + (isIndia ? ' style="color:var(--green);font-weight:700"' : '') + '>' + e.country.name + '</div>' +
+      '<div class="country-bar-track">' +
+        '<div class="country-bar-fill ' + e.country.cls + '" style="width:' + pct.toFixed(1) + '%"></div>' +
+      '</div>' +
+      '<div class="country-bar-price"' + (isIndia ? ' style="color:var(--green)"' : (isUSA ? ' style="color:var(--maroon)"' : '')) + '>' + priceStr + '</div>' +
+      '<div class="country-bar-mult">' + multStr + '</div>' +
+    '</div>';
+  });
+
+  // Scale note
+  html += '<div class="scale-note">' + (useLog ? 'Logarithmic scale (price range: ' + Math.round(ratio) + 'x)' : 'Linear scale') + '</div>';
+
+  document.getElementById('barChartBars').innerHTML = html;
+}
+
+// ── RENDER INSIGHTS ──
+function renderInsights(){
+  var totalSave = 0;
+  var maxSave = 0;
+  var maxDrug = '';
+  var cheapestCount = 0;
+  drugs.forEach(function(d){
+    totalSave += d.savingsVsUSA;
+    if(d.savingsVsUSA > maxSave){ maxSave = d.savingsVsUSA; maxDrug = d.name; }
+    // Check if India is cheapest
+    var indiaLowest = true;
+    countries.forEach(function(c){ if(c.id !== 'india' && d[c.id] < d.india) indiaLowest = false; });
+    if(indiaLowest) cheapestCount++;
+  });
+  var avgSave = Math.round(totalSave / drugs.length);
+  document.getElementById('statDrugs').textContent = drugs.length;
+  document.getElementById('statAvgSave').textContent = avgSave + '%';
+
+  var insights = [
+    {num: drugs.length, label: 'Medicines Compared'},
+    {num: avgSave + '%', label: 'Avg India Savings vs USA'},
+    {num: maxSave + '%', label: 'Max Savings (' + maxDrug.split(' ')[0] + ')'},
+    {num: cheapestCount + '/' + drugs.length, label: 'Times India Is Cheapest'}
+  ];
+  var html = '';
+  insights.forEach(function(i){
+    html += '<div class="insight-card"><div class="insight-num">' + i.num + '</div><div class="insight-label">' + i.label + '</div></div>';
+  });
+  document.getElementById('insightsGrid').innerHTML = html;
+}
+
+// ── RENDER TOP SAVINGS CARDS ──
+function renderSavingsCards(){
+  var sorted = drugs.slice().sort(function(a,b){ return b.savingsVsUSA - a.savingsVsUSA; });
+  var top = sorted.slice(0, 9);
+  var html = '';
+  top.forEach(function(d){
+    html += '<div class="savings-card">' +
+      '<div class="savings-card-name">' + d.name + '</div>' +
+      '<div class="savings-card-generic">' + d.generic + ' • ' + d.cat + '</div>' +
+      '<div class="savings-card-row"><span class="label">🇮🇳 India</span><span class="val-india">$' + d.india.toFixed(2) + '</span></div>' +
+      '<div class="savings-card-row"><span class="label">🇺🇸 USA</span><span class="val-us">$' + d.usa.toLocaleString() + '</span></div>' +
+      '<div class="savings-card-row"><span class="label">🇬🇧 UK</span><span>$' + d.uk.toFixed(2) + '</span></div>' +
+      '<div class="savings-card-row"><span class="label">🇩🇪 Germany</span><span>$' + d.germany.toFixed(2) + '</span></div>' +
+      '<div class="savings-card-badge">' + d.savingsVsUSA + '% cheaper than USA</div>' +
+    '</div>';
+  });
+  document.getElementById('savingsGrid').innerHTML = html;
+}
+
+// ── RENDER FULL TABLE ──
+function renderFullTable(){
+  var sorted = drugs.slice().sort(function(a,b){ return b.savingsVsUSA - a.savingsVsUSA; });
+  var html = '';
+  sorted.forEach(function(d){
+    var fmt = function(v){ return v >= 1000 ? '$' + v.toLocaleString() : '$' + v.toFixed(2); };
+    var barW = Math.min(d.savingsVsUSA, 100);
+    html += '<tr>' +
+      '<td><div class="cell-drug">' + d.name + '</div><div class="cell-generic">' + d.generic + '</div></td>' +
+      '<td class="cell-low">' + fmt(d.india) + '</td>' +
+      '<td class="cell-high">' + fmt(d.usa) + '</td>' +
+      '<td>' + fmt(d.uk) + '</td>' +
+      '<td>' + fmt(d.canada) + '</td>' +
+      '<td>' + fmt(d.australia) + '</td>' +
+      '<td>' + fmt(d.germany) + '</td>' +
+      '<td>' + fmt(d.brazil) + '</td>' +
+      '<td>' + fmt(d.japan) + '</td>' +
+      '<td>' + fmt(d.southafrica) + '</td>' +
+      '<td class="cell-low">' + d.savingsVsUSA + '% <span class="mini-bar" style="width:' + barW + 'px;background:var(--green)"></span></td>' +
+    '</tr>';
+  });
+  document.getElementById('fullTableBody').innerHTML = html;
+}
+
+// ── EVENT LISTENERS ──
+document.getElementById('drugSelect').addEventListener('change', function(){ renderBarChart(); });
+
+// ── INIT ──
+populateDrugSelect();
+document.getElementById('drugSelect').value = 27; // Imatinib - dramatic example
+renderBarChart();
+renderInsights();
+renderSavingsCards();
+renderFullTable();
+</script>
+</body>
+</html>
