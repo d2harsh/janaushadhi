@@ -282,7 +282,8 @@ var drugs = [
 
 // Compute savings
 drugs.forEach(function(d){
-  d.savingsVsUSA = d.usa > 0 ? Math.round(((d.usa - d.india) / d.usa) * 100) : 0;
+  var raw = d.usa > 0 ? ((d.usa - d.india) / d.usa) * 100 : 0;
+  d.savingsVsUSA = raw >= 99.95 ? 99.9 : Math.round(raw * 10) / 10;
 });
 
 // ── POPULATE DRUG SELECTOR ──

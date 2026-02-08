@@ -499,7 +499,8 @@ var filteredDrugs = drugs.slice();
 // Compute savings
 drugs.forEach(function(d) {
   if (d.usRetail > 0 && d.indiaUSD > 0) {
-    d.savingsPercent = Math.round(((d.usRetail - d.indiaUSD) / d.usRetail) * 100);
+    var raw = ((d.usRetail - d.indiaUSD) / d.usRetail) * 100;
+    d.savingsPercent = raw >= 99.95 ? 99.9 : Math.round(raw * 10) / 10;
   } else {
     d.savingsPercent = 0;
   }
